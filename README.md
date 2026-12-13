@@ -4,25 +4,36 @@ This repository collects my research manuscripts and exploratory work on
 problems in quantum physics, with a particular emphasis on quantum
 information, quantum foundations, and quantum many-body systems.
 
-## Manuscripts
-
-### 1. Entanglement Concentration in Pure-State Networks with Local Charge Constraints
+### 1. Multipartite Entanglement Concentration with Local Charge Constraints
 
 **Author:** Ningyi Li  
 
-Inspired by OpenAI's recent work on Euclidean geometry in the asymptotic
-spectrum of tensors, this paper extends the framework of tensor spectral
-theory to abelian-graded tensors and explores its applications to quantum
-resource theories under local conservation laws.
+How much entanglement can be extracted from a multipartite quantum state
+under local conservation laws, and what is the fundamental cost of doing
+so with a prescribed probability of success?
 
-By combining asymptotic tensor spectra, convex geometry, network flow theory,
-and large deviation techniques, we derive a geometric cost formula for
-entanglement concentration in charge-constrained quantum networks. We
-characterize the optimal trade-off between entanglement yield and success
-probability and establish rigorous finite-blocklength bounds.
+Motivated by OpenAI's recent work on Euclidean geometry in the asymptotic
+spectrum of tensors, this paper develops a probability-sensitive geometric
+framework for entanglement concentration in multipartite quantum systems.
 
-This work provides a connection between abstract tensor geometry and the
-operational cost of quantum information processing under physical constraints.
+For arbitrary finite-dimensional multipartite pure states, we establish
+a duality between local charge constraints and exponentially tilted quantum
+states, connecting constrained entanglement distillation to a family of
+unrestricted optimization problems. We also derive a semidefinite
+characterization of the asymptotic fidelity exponent and establish the
+joint trade-off between entanglement yield, success probability, and
+conditional fidelity.
 
-**Keywords:** Asymptotic spectrum of tensors, tensor geometry, quantum
-entanglement, quantum resource theories, conservation laws, quantum networks.
+For quantum networks composed of independent generalized GHZ resources,
+we obtain explicit geometric cost formulas and prove a simultaneous
+realization theorem in the asymptotic spectrum of LOCC transformations,
+incorporating both geometric distances and probability-dependent costs.
+
+By bringing together tensor geometry, convex analysis, large deviation
+theory, and quantum resource theory, this work explores how abstract
+mathematical structures can reveal fundamental operational limits on
+quantum information processing under physical constraints.
+
+**Keywords:** Asymptotic spectrum of tensors, tensor geometry, multipartite
+entanglement, quantum resource theories, quantum networks, local conservation
+laws, semidefinite programming, strong converse exponents.
