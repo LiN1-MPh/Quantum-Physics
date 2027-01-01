@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{processes}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Resp}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\raw}{\mathsf{Raw}}
+\newcommand{\Vol}{\mathbb T^2}
+\newcommand{\chiT}{\chi_T}
+\newcommand{\WF}{\mathcal A_R}
+\begin{document}
+\paper{II}{Supported gapped loops in the toric code}
+{Local Responses of Supported Gapped Loops in the Toric Code}
+{Local Responses of Supported Gapped\\Loops in the Toric Code}
+\begin{synopsis}
+A closed path of local Hamiltonians on the torus can act trivially on every global ground state and still be detectable by a charge in a hole. We classify the projective actions of spectral flow for loops based at the toric code whose varying terms are supported in a fixed subsurface $R$ with boundary. On the local vacuum in a collar of $R$, each action approaches a unique Wilson operator up to phase. The group of responses with convergent crossing readings is $H_1(R;\Z_2^2)$. We give a norm estimate, finite-range realizations and naturality under filling holes. The classification persists at sufficiently weakly perturbed base points. A separate construction defines local processes from asymptotically null disk events at the endpoint and explains why exact reduced-state support can fail under arbitrarily weak fields.
+\end{synopsis}
+
+\section{Which action does a loop leave behind?}
+A pair of electric charges can be created, transported around a hole and annihilated. If there is a magnetic charge inside, the amplitude changes sign. A global ground state contains no such probe. Compressing a loop to that state can discard the information carried by its spatial support.
+
+We retain all states with no violated checks in a slightly larger region. Outside that region they may contain arbitrary excitations. We ask for the action of quasi-adiabatic continuation on this space. There are two locality requirements. The implementing unitary is concentrated near the region of variation. Its conjugation must also keep a thin transverse string near that string. The first requirement leaves a whole algebra of candidates. The second isolates a finite set of projective classes.
+
+\subsection{Statement of the result}
+Let $\Lambda_L$ be the square cellulation of the unit flat torus $\Vol$ with mesh $L^{-1}$ and a qubit on each edge. Use lattice units for interaction ranges and macroscopic units for fixed geometric subsets. Set
+\begin{equation}\label{hzero}
+ H_0=-\sum_v A_v-\sum_p B_p,\qquad
+ A_v=\prod_{e\ni v}X_e,\qquad B_p=\prod_{e\in\partial p}Z_e .
+\end{equation}
+We suppress $L$ when no confusion results. Let $P_0$ be the global ground projection and $Q_D$ the joint $+1$ projection for checks centered in $D$. A bounded change in the footprint convention is absorbed by the geometric margins below. Denote the charge group by $A=\F_2e\oplus\F_2m$, with $Z$ strings on the primal lattice carrying $e$ and $X$ strings on the dual lattice carrying $m$.
+
+Fix a compact smooth subsurface $R\subset\Vol$, possibly disconnected, with nonempty boundary on each component. Choose small outward collars
+\begin{equation}\label{collars}
+ R\Subset R_1\Subset R_2\Subset R_3,\qquad Q=Q_{R_3},
+\end{equation}
+all inclusions being homotopy equivalences. Here compact containment means containment in the interior with positive room. Fix a representative pair of closed strings in $\operatorname{int}R$ for each $\lambda\in H_1(R;A)$, and denote their Pauli product by $W_\lambda$. Its phase may be chosen at will.
+
+\begin{definition}[Admissible paths]\label{paths}
+A path $H_L(s)=\sum_Z h_{Z,L}(s)$, $0\le s\le1$, is piecewise $C^1$ with a uniformly bounded number of pieces. Local dimensions, interaction diameters and
+\[
+           \sup_{L,s,x}\sum_{Z\ni x}
+                 \bigl(\|h_{Z,L}(s)\|+\|\dot h_{Z,L}(s)\|\bigr)
+\]
+are bounded. A fixed-rank lowest spectral band is separated from the rest by $\gamma>0$ uniformly in $s,L$. A supported loop begins and ends at the same Hamiltonian. Every term that changes is supported in $R$. Its response is represented by the endpoint $G_L$ of a spectral flow starting at the identity.
+\end{definition}
+
+At $H_0$ identify two responses precisely when
+\begin{equation}\label{equiv}
+   \operatorname{dist}_Q(G_L,G'_L):=
+   \inf_{u\in\Uone}\|(G_L-uG'_L)Q\|\ \longrightarrow\ 0 .
+\end{equation}
+Both the phase and the path may depend on $L$. A crossing test uses an open primal or dual string $T$ along a relative arc through $R$, with endpoints in the outer collar. For a state $\omega_L$ in the global band put
+\begin{equation}\label{signal}
+              s_L(T)=\omega_L(T^\dagger G_L T G_L^\dagger).
+\end{equation}
+
+\begin{theorem}[Supported loop responses]\label{resp}
+For every admissible supported loop based at $H_0$ there is, for all sufficiently large $L$, a unique nearest label $\lambda_L\in H_1(R;A)$ with
+\[
+             \operatorname{dist}_Q(G_L,W_{\lambda_L})=o(1).
+\]
+There are $d=2b_1(R)$ fixed crossing tests, with $b_1$ taken over $\F_2$, whose readings equal the corresponding intersection signs up to $o(1)$. Their convergence is equivalent to eventual constancy of $\lambda_L$. Under concatenation the resulting projective response classes form a group, naturally isomorphic to
+\begin{equation}\label{responsegroup}
+                \Resp(R)\ \simeq\ H_1(R;A).
+\end{equation}
+Every label has a uniformly finite-range realization. With arbitrary variations in size and no convergence requirement, the group is
+$\prod_L H_1(R;A)\big/\bigoplus_L H_1(R;A)$.
+\end{theorem}
+
+A controlled homotopy of loops preserves the response. The converse is not required for~\eqref{responsegroup}. The object classified here is the image in projective actions on a local vacuum. It is also important to specify the continuation convention. The result concerns local lifts of the isolated spectral band. It does not identify those lifts on arbitrary excited inputs with uncorrected real-time evolution.
+
+\subsection{Relation to earlier work}
+The model and its ribbon operators originate in Kitaev's construction~\cite{Kit}. We use spectral stability for weak perturbations~\cite{BHM} and the quasi-local spectral flow of Bachmann, Michalakis, Nachtergaele and Sims~\cite{BMNS}. Cha, Naaijkens and Nachtergaele~\cite{CNN} treat the stability of localized charges in infinite spin systems, including Abelian quantum doubles. Evaluating a whole algebra in a thickened region is closely related to stable logical algebras and entropic invariants~\cite{Haah,KN}. Restrictions on protected and locality-preserving logical operations appear in~\cite{Bever,WB}.
+
+Loops of Hamiltonians, anyon permutations and pumping phenomena have been studied in~\cite{AWH,OAT,LS}. We keep the support fixed as part of the observable. For example, filling one hole takes a particular subgroup of responses to zero. This furnishes a test of the regional viewpoint of Paper~I~\cite{I}. The endpoint construction in Section~\ref{endpoint} and Appendix~\ref{ports} also supplies a microscopic interpretation of disk constancy and exterior detection in that paper.
+
+\section{Two locality estimates and a disk identity}
+We record the quantitative input, including a distinction that matters for the classification.
+
+\begin{lemma}[Spectral flow with a specified region]\label{flow}
+For a path of Definition~\ref{paths} there are unitaries $V_s$ with $V_0=1$, $P_s=V_sP_0V_s^\dagger$ (writing $P_0$ here for the initial band), and $\alpha_s=\Ad V_s$ such that for every contraction $O$ supported in $X$,
+\begin{equation}\label{tail}
+ \|\alpha_s^{\pm1}(O)-\mathbb E_{N_r(X)}\alpha_s^{\pm1}(O)\|
+             \le C_N L^2(1+r)^{-N}\qquad(N>0).
+\end{equation}
+Here $N_r$ is a lattice neighborhood and $\mathbb E$ is normalized partial trace outside the indicated region, followed by tensoring with the identity. If the varying terms lie in $R$, there is also a unitary $V_{s,r}$ supported in $N_r(R)$ with
+\begin{equation}\label{whole}
+              \|V_s-V_{s,r}\|\le C'_N L^2(1+r)^{-N}.
+\end{equation}
+Constants need not coincide between estimates.
+\end{lemma}
+\begin{proof}
+Use a real odd quasi-adiabatic filter with all absolute moments finite, in the convention
+$\widehat F(\nu)=\int e^{it\nu}F(t)\,dt=i/\nu$ for $|\nu|\ge\gamma$, with a smooth low-frequency cutoff. Set
+\[
+ D_s=\int F(t)e^{itH_s}\dot H_s e^{-itH_s}\,dt,\qquad
+                 \partial_s V_s=iD_s V_s .
+\]
+The cross-band matrix elements give $\partial_s P_s=i[D_s,P_s]$, allowing a split band. The spectral flow construction and its Lieb--Robinson bound are given in~\cite[Proposition 2.4 and Theorem 4.5]{BMNS}. For clarity, localize the integral of each derivative term by a conditional expectation. For $|t|<r/(2v)$ use the finite-range light cone, and for larger $|t|$ use the filter tail. The error per term is bounded by $C_N\|\dot h_Z\|(1+r)^{-N}$. Successive differences of the localized terms give an interaction with all polynomial moments. Applying the spectral-flow locality bound for bounded parameter time gives~\eqref{tail}, also for the inverse. We used the coarse volume estimate $|X|\le 2L^2$. If every derivative term lies in $R$, the sum of the truncated generators is self-adjoint in $N_r(R)$ and its norm error is bounded by the sum of the preceding tails. Duhamel's inequality gives~\eqref{whole}.
+\end{proof}
+
+We may take $r=L^\delta$, $0<\delta<1$. The relative widening then tends to zero and the error decays faster than any fixed inverse power. A fixed finite number of compositions has the same property by allocating part of the margin to each map. In particular, truncations may be chosen in fixed slightly larger regions.
+
+\begin{lemma}[Disk compression]\label{diskid}
+Suppose $D\Subset D'$ are embedded disks and $O$ is supported in $D$. For sufficiently fine mesh,
+\begin{equation}\label{diskcomp}
+  Q_{D'}OQ_{D'}=\omega_0(O)Q_{D'}
+\end{equation}
+for any global ground state $\omega_0$. The identity holds with additional prescribed checks outside $D'$ whenever the joint space is nonempty. If $T$ is an open string inside $D$ taking the local vacuum $Q$ to a specified endpoint sector $Q^t=TQT^\dagger$, with $D'\subset R_3$, then $Q^t OQ=\mu TQ$ for a scalar $|\mu|\le\|O\|$.
+\end{lemma}
+\begin{proof}
+Expand $O$ in Pauli products. A term with a check violation is killed. Surviving primal and dual cycles bound plaquette and star products within the slightly larger disk, giving the same scalar as on $P_0$. This proof applies even to a long thin disk winding through the torus. For the last assertion compress $T^\dagger O$ and multiply by $T$.
+\end{proof}
+
+In geometric applications one can choose polygonal inner and outer approximations, separated by fixed margins. For a smooth embedded disk the mesh cells meeting the inner approximation lie inside a disk subcomplex of the outer one for large $L$. The same convention applies separately to the dual lattice. We always use a margin when a statement about cycles requires a filling.
+\section{Compression and the transverse tests}\label{crossproof}
+We prove the estimate for any unitary $G$ preserving $P_0$ and satisfying the two support estimates used below. The estimates need hold only for a fixed finite set of geometries, with a common error $\epsilon$. Choose a contraction $G'$ in $R_1$ with $\|G-G'\|\le\epsilon$. For both conjugations require that the disk and string operators used below admit truncations to their indicated larger disks with error at most $\epsilon$. Conditional expectations give contractions. Lemma~\ref{flow} supplies these requirements uniformly for loop endpoints.
+
+\subsection{Local vacuum preservation}
+Cover $R_2$ with $m$ small disks whose slightly larger carrier disks lie inside $R_3$. Reserve space in $R_3\setminus R_2$ for the string endpoints, away from these carriers. Check supports fit after a further small adjustment. Let $J$ be the joint violation projector for the checks assigned to one small disk. Since $JG P_0=0$, a localized contraction $Z$ approximating $G^\dagger JG$ inside its carrier has $\|ZP_0\|\le\epsilon$. Apply Lemma~\ref{diskid} to $Z^\dagger Z$ with room to spare. Then
+\[
+           \|ZQ\|=\|ZP_0\|,\qquad
+           \|JGQ\|\le 2\epsilon .
+\]
+All remaining checks have disjoint support from $G'$ and their joint violation projector annihilates $G'Q$. The norm bound for the union of commuting violation projections now gives
+\begin{equation}\label{leak}
+  \|(1-Q)G^{\pm1}Q\|\le b,\qquad b=2(m+1)\epsilon .
+\end{equation}
+The same bound holds with $Q$ replaced by $Q^t$ for any of the chosen pairs of endpoints. On the small disks the signs are unchanged. For the remaining tests simply use the prescribed signs in the joint projection. This use of joint events makes $m$ independent of lattice size.
+
+\figp[.97]{crossings}{The green annulus is the support of the varying interactions. The endpoints of a transverse string lie inside the outer test region and outside the support collars. Two choices of lattice string on each independent arc distinguish the electric and magnetic components.}
+
+\subsection{One Wilson polynomial on several sectors}
+Expand $G'$ in the Pauli basis. Between $Q$ and itself a term survives only if its primal $Z$ support and dual $X$ support are cycles. Every nearby check is tested. Relative to representatives inside $R$, homologous cycles differ by checks in $R_2$. To make the lattice assertion precise, insert collared polyhedral cores between $R_1$ and $R_2$ and approximate them by primal and dual cell subcomplexes. Alternatively, a cycle contained in $R_1$ that bounds in $R_2$ bounds in the subcomplex of closed cells lying in $R_2$ once the mesh is fine. Indeed a smaller intermediate collar still carries the filling by homotopy equivalence. The subcomplex containing that collar computes its own homology by cellular chains. The same argument applies to the fixed representatives.
+
+Reduction takes place away from the prescribed endpoints. Hence the \emph{same coefficients} work on the two sectors, including the Pauli multiplication phases. There is a polynomial
+\begin{equation}\label{poly}
+ Y=\sum_{\lambda\in H_1(R;A)} c_\lambda W_\lambda,\qquad
+ \|(G-Y)Q\|,\ \|(G-Y)Q^t\|\le a,\qquad a=b+\epsilon .
+\end{equation}
+Indeed, $QG'Q=YQ$ and $Q^tG'Q^t=YQ^t$. The error follows by compressing the difference $G-G'$ and adding~\eqref{leak}. The representatives preserve each sector.
+
+The normalized trace on $Q$ gives the orthogonality identity
+\begin{equation}\label{orthogonal}
+       \frac{\Tr(QW_\lambda^\dagger W_{\lambda'})}{\Tr Q}
+                        =\delta_{\lambda,\lambda'} .
+\end{equation}
+Expanding $Q$ in check products, a nonzero trace would require a difference of cycles to be such a product up to phase. It would then bound in a slightly larger collar of the same topology, which forces the classes to agree. The span $\WF$ on $Q$ is a finite-dimensional $*$-algebra. Products add labels, possibly with phases.
+
+\begin{prop}[The algebra before crossing tests]\label{algebra}
+If $R$ is connected of genus $g$ with $k>0$ boundary circles, then
+\[
+               \WF\simeq \bigoplus_{j=1}^{4^{\,k-1}} M_{4^g}(\C).
+\]
+For several components take tensor products.
+\end{prop}
+\begin{proof}
+Choose $k-1$ independent boundary cycles and $g$ symplectic pairs of handle cycles. Both colors on every boundary cycle are central. Each handle supplies two commuting pairs of anticommuting Pauli generators, from opposite colors on transversely paired cycles. They generate $M_2\otimes M_2$. Rescale generators to involutions. Distinct ordered products are independent by~\eqref{orthogonal}, so these presentations have no further quotient.
+\end{proof}
+A disk with two holes and a once-punctured torus both give sixteen labels. Their algebras are $\C^{16}$ and $M_4(\C)$ respectively. The multiplication phases retain geometric information that disappears in the projective response group.
+
+\subsection{An eigenvalue constraint from a single arc}
+For each component choose disjoint properly embedded arcs cutting it into a disk. Their classes form a basis of $H_1(R,\partial R;\F_2)$. Extend their ends across the collars to the reserved endpoint sites, using separate nearby copies as needed. Each extended arc has a thin regular neighborhood that is an embedded disk, even when it passes through a handle. Use both colors for each arc. We obtain $d=2b_1(R)$ open-string tests $T$.
+
+The operator $GTG^\dagger$ lies within $\epsilon$ of a contraction in a thin disk around $T$. By Lemma~\ref{diskid} its compression from $Q$ to $Q^t$ is within $\epsilon$ of $\mu TQ$, $|\mu|\le1$. Inserting $Q$ after $G^\dagger$ and $Q^t$ after the final $G$ costs at most $2b$ by~\eqref{leak}. Hence
+\begin{align}
+  \|(GTG^\dagger-\mu T)Q\| &\le 2b+\epsilon,\label{eigen0}\\
+  \|(GT-\mu TG)Q\| &\le 4b+\epsilon .\label{eigen}
+\end{align}
+For the second inequality apply the first difference to $GQ$, splitting $GQ=QGQ+(1-Q)GQ$ and using its norm bound two on the leakage term.
+
+Define $\Gamma_T(W_\lambda)=\chiT(\lambda)W_\lambda$ on $\WF$, where the sign is determined by $T^\dagger W_\lambda T=\chiT(\lambda)W_\lambda$. The maps $\Gamma_T$ are commuting isometric $*$-automorphisms. Indeed their signs are characters of the label group, so they respect the twisted product on the faithful basis~\eqref{orthogonal}. This argument avoids treating $T$ itself as a unitary on $Q$. The signs pair the absolute cycles with the relative arcs, switching electric and magnetic colors. Poincar\'e--Lefschetz duality makes the joint sign table a bijection from $H_1(R;A)$ to $\{1,-1\}^d$.
+
+Substitute~\eqref{poly} in~\eqref{eigen}, using the same polynomial on $TQ$ and $Q$. With $\|Y\|_Q=\|YQ\|$ this gives
+\begin{equation}\label{epsstar}
+             \|\Gamma_T(Y)-\mu Y\|_Q\le e_*,
+                   \qquad e_*=4b+\epsilon+2a .
+\end{equation}
+
+\begin{lemma}[Isolation estimate]\label{isolate}
+If $a+3de_*/2<1$, some label satisfies
+\begin{equation}\label{bound}
+       \operatorname{dist}_Q(G,W_\lambda)\le 2a+3de_* .
+\end{equation}
+Whenever the right side is less than $1/\sqrt2$, this label is the unique nearest one.
+\end{lemma}
+\begin{proof}
+Since $\Gamma_T^2=1$ and $|\mu|\le1$, we have
+$|1-\mu^2|\,\|Y\|_Q\le 2e_*$. Choose the nearer sign $s$. The farther sign is at distance at least one, so $|s-\mu|\,\|Y\|_Q\le2e_*$. The contractive projection $(1+s\Gamma_T)/2$ changes $Y$ by at most $3e_*/2$. Take the product of the $d$ commuting projections and telescope. The result differs from $Y$ by at most $3de_*/2$ and is a single multiple $cW_\lambda$ by the sign table. For $d=0$ the algebra already consists of scalars. Since $G$ is unitary, $|1-|c||\le a+3de_*/2$. Normalizing $c$ proves~\eqref{bound}. Distinct Wilson labels have projective distance at least $\sqrt2$, using the normalized Hilbert--Schmidt lower bound~\eqref{orthogonal} for every phase.
+\end{proof}
+
+The proof also controls the transverse readings. From~\eqref{eigen0} the reading in any global ground state is within $2b+\epsilon$ of $\mu$, and
+$|\mu-\chiT(\lambda)|\le 2e_* /(1-a)$.
+The joint signs are thus recovered with vanishing error. If a separate complex measurement has a certified total error less than one from its limiting sign, its real part fixes that sign. For $d$ binary-valued tests the count is optimal, since $2^d$ labels must be distinguished. This counting assertion concerns binary answers.
+
+\begin{example}[Concentration of the implementer is insufficient]
+In a planar annulus let $W$ be the self-adjoint electric loop and set $Y=\exp(i\pi W/4)$. It is supported in the annulus and preserves the exact Hamiltonian. For an anticommuting magnetic crossing $T$ one has $YTY^\dagger=iWT$. Both signs of $W$ occur on the local code, by~\eqref{orthogonal}. Consequently
+\[
+              \inf_{\mu\in\C}\|(iWT-\mu T)Q\|=1.
+\]
+Localization of the conjugated crossing to its thin disk would contradict Lemma~\ref{diskid}. A support bound on $Y$ alone allows continuous families of spurious candidates.
+\end{example}
+\section{Realizations, equivalence and changes of region}\label{realizations}
+
+\begin{proof}[Proof of Theorem~\ref{resp}]
+Apply Lemma~\ref{flow} and the preceding estimates with fixed margins and $\epsilon=o(1)$. Uniqueness for large $L$ follows from Lemma~\ref{isolate}. Convergence of all readings is equivalent to convergence in a finite discrete sign set, hence to eventual constancy. If two labels agree, the triangle inequality gives~\eqref{equiv}. If they differ along a subsequence,~\eqref{orthogonal} rules it out. Concatenation adds the labels. To see the norm estimate, replace the first endpoint on $Q$ by its Wilson representative and then use that this representative preserves $Q$ before replacing the second endpoint. Reversal gives the inverse. The product phase drops out.
+
+We first record a uniqueness fact for lifts. If $U_s,V_s$ both start at the identity, transport the same band and satisfy~\eqref{tail} and~\eqref{whole} uniformly, then $V_s^\dagger U_s$ preserves $P_0$ at every $s$ and has the same two localization properties, with enlarged constants. Apply Lemma~\ref{isolate} throughout the interval. For all sufficiently large $L$ the resulting separated neighborhoods of the labels are disjoint, and the path is norm continuous. Its label stays zero. At an endpoint of a loop this gives the same response for both lifts. In particular admissible filter changes do not matter. The same separation argument at the endpoints of a continuous homotopy proves invariance when the support margins, gap and locality bounds are uniform and the lifts vary continuously.
+
+For a prescribed class write its representative up to phase as a product of single-edge Pauli matrices $\prod_{j}P_j$, combining overlapping factors on each edge. Set
+\begin{equation}\label{path}
+ U_t=\prod_j \exp\bigl(i\pi t(1-P_j)/2\bigr),\qquad
+                  H(t)=U_tH_0U_t^\dagger .
+\end{equation}
+All varying terms are in $R$ for large $L$ by the choice of interior representatives. This is an isospectral loop since the endpoint commutes with every check. It has uniform local bounds, and $U_t$ is itself a lift with both localization properties. Lift uniqueness gives the desired spectral-flow response. There are finitely many labels, so arbitrary choices of them at successive sizes still have common bounds. Quotienting by eventual equality proves the sequence-group statement.
+\end{proof}
+
+\begin{prop}[Naturality]\label{incl}
+For a collared inclusion $i:R\hookrightarrow R'$ inside the fixed torus, reuse descends to the quotient of responses and gives the strictly commuting square
+\[
+\begin{tikzcd}[row sep=18pt,column sep=54pt]
+ \Resp(R)\arrow[r,"\mathrm{reuse}"]\arrow[d,"\lambda_R"']&
+ \Resp(R')\arrow[d,"\lambda_{R'}"]\\
+ H_1(R;A)\arrow[r,"i_*"']& H_1(R';A).
+\end{tikzcd}
+\]
+The labels do not depend on the auxiliary test collars.
+\end{prop}
+\begin{proof}
+For nested choices of collars about one region, the larger test region defines a smaller code space. Restrict both estimates to it. Trace orthogonality there forces the same label, using homologous representatives in $R$. Compare arbitrary small collar choices through a common smaller one. Now choose collars with $R_3\subset R'_3$. The estimate for $R$ holds on $Q_{R'_3}$. Its string differs from the representative of $i_*\lambda$ by check products inside $R'_3$ and a phase. This proves the square. For touching boundaries shrink the auxiliary collars of $R$ first.
+\end{proof}
+
+For the inclusion of an annulus in the disk obtained by filling the hole, the map takes all four classes to zero. On the other hand, including it in a larger annulus with the same core circle preserves the four classes. The square retains more information than the abstract cardinalities.
+
+\section{Changing the base Hamiltonian}\label{weak}
+Fix an admissible path from $H_0$ to $H_1$ with flow $V_s$. For an $R$-supported loop based at $H_1$ let $G$ denote its endpoint. The pulled-back unitary $V_1^\dagger G V_1$ preserves $P_0$. Conjugate a truncation of $G$ using~\eqref{tail}, allocating two successive margins. This proves the needed version of~\eqref{whole}, even though $V_1$ itself need not be concentrated near $R$. The two-sided conjugation bound follows by composition. The proof of Lemma~\ref{isolate} applies. Thus the response group at $H_1$ embeds into $H_1(R;A)$ in this calibration, with the local code $V_1 Q V_1^\dagger$. Section~\ref{endpoint} gives a path-independent criterion for equality of responses.
+
+\begin{theorem}[Uniformly weak perturbations]\label{weakthm}
+Suppose $H_1=H_0+\sum_Z v_Z$ is finite range with bounded local strength and the isolated four-dimensional band has a uniform gap for every $H_0+\sum_Z t_Zv_Z$, $0\le t_Z\le1$. Calibrate by the straight path. All classes in~\eqref{responsegroup} are realized by admissible supported loops based at $H_1$. In contrast, any loop contained in a uniformly gapped convex set of interactions containing its base point has zero response if the linear contraction has the same uniform local bounds.
+\end{theorem}
+\begin{proof}
+Choose an interior Wilson representative. Turn off exactly the perturbation terms meeting its support. The remaining perturbation commutes with every one-edge rotation in~\eqref{path}. Perform the isospectral loop at this intermediate Hamiltonian and then restore the omitted terms by the reversed first path. Every varying term lies in $R$. The gap along all three pieces follows from the hypothesis and isospectrality.
+
+Replace $v_Z$ in this procedure by $s v_Z$ for $0\le s\le1$. Pull the resulting endpoints back by $V_s$. The localization estimates are uniform and the pulled-back endpoints preserve $P_0$ continuously. Their labels cannot jump. At $s=0$ the label is the chosen one. For the last assertion shrink the loop by
+$H_{u,t}=H_{\rm base}+u(H_t-H_{\rm base})$ and apply the same separation argument.
+\end{proof}
+
+The all-coefficients hypothesis holds, for example, in the sufficiently small interaction balls covered by the stability theorem of Bravyi, Hastings and Michalakis~\cite[Theorem 1]{BHM}. The toric-code check projectors obey local indistinguishability by~\eqref{diskcomp}. Equality of the local and global reduced supports on inner boxes follows from the same Pauli expansion: a stabilizer supported in a box is a product of checks in a slightly larger box. One may block a fixed number of cells to use the theorem's footprint convention. Multiplying individual perturbation terms by numbers in $[0,1]$ preserves the corresponding uniform smallness bound. A weakly perturbed \emph{base point} permits loops that leave the small ball.
+
+\subsection{The range issue for a general path}
+The preceding general upper bound does not give a uniformly finite-range realization at an arbitrary endpoint. The following relaxation separates the range issue from the support issue.
+
+\begin{prop}\label{range}
+At every admissibly connected endpoint, every class is realized if the varying interaction may have range $O(L^\delta)$ for any fixed $0<\delta<1$, with uniformly bounded local interaction moments of every polynomial order. The varying terms can still be strictly supported in $R$.
+\end{prop}
+\begin{proof}
+First use $U'_t=V_1U_tV_1^\dagger$ to conjugate $H_1$, where $U_t$ is~\eqref{path}. At $t=1$ the final operator preserves the band projection of $H_1$. Close the path by linearly interpolating the final Hamiltonian back to $H_1$. The endpoints of that interpolation have the same spectrum, the same low projection and a common upper bound on the low block strictly below the common lower bound on its complement. Convexity preserves this gap. The return has constant projection and permits the constant lift after $U'_1$.
+
+For a local term $h_Z$ the outgoing change has the form
+\[
+      \Ad V_1\,(\Ad U_t-\id)\,\Ad V_1^\dagger(h_Z).
+\]
+Expand the first and last conjugations by successive differences of conditional expectations on concentric neighborhoods, using the per-support version of~\eqref{tail}. For the first expansion the shell at radius $r$ has norm bounded by $C_N\|h_Z\|(1+r)^{-N}$, with bounded initial diameter. The middle map vanishes on a shell disjoint from the string. Its derivative adds at most a constant times the number of edges in that shell's support. The second expansion costs a further polynomial in the first radius and decays to any order in the second. Counting centers within the two radii adds only polynomial factors in two dimensions. These estimates give uniform interaction moments at every order, also for the derivative. The first path thus admits the localization bounds used above, by the same filter argument with polynomial Lieb--Robinson bounds of arbitrarily high order. The lift $U'_t$ has the required controls by composition. On the return the change simply decreases linearly. Lift uniqueness after pullback gives the required class for this auxiliary loop.
+
+Now keep only the changes with both shell radii at most $L^\delta$. The retained terms lie within $O(L^\delta)$ of the chosen interior string and hence inside $R$. Use the same linear return so that the loop closes exactly. Summing the discarded tails costs only a polynomial volume factor. Both the total Hamiltonian error and the total derivative error decay faster than any power of $L$, preserving the gap. If $H,K$ are the two paths, a common filter gives
+\[
+ \|D_H-D_K\|\le \|F\|_1\|\dot H-\dot K\|
+       +2\|tF(t)\|_1\,\|\dot K\|\,\|H-K\| .
+\]
+This follows by Duhamel comparison of the two real-time conjugations. Since $\|\dot K\|=O(L^2)$, the flow endpoints differ by $o(1)$ in norm. The truncation leaves the response unchanged.
+\end{proof}
+\section{An endpoint definition of the local vacuum}\label{endpoint}
+A conjugated projection is convenient in a proof. To compare two responses at a fixed Hamiltonian we would like to avoid choosing the path that prepared the Hamiltonian. This can be done with disk tests alone.
+
+For reference states $\omega_L$ use the normalized band projections. For an open set $U$ and finitely many marked points $P\subset U$, let $\K_\omega^{\rm ord}(U;P)$ consist of bounded vector sequences, modulo norm-null sequences, obeying the following rule. For every embedded closed disk $D\subset U\setminus P$ with room to enlarge and every sequence of effects $0\le E_L\le1$ supported in $D$,
+\begin{equation}\label{vac}
+      \omega_L(E_L)\longrightarrow0
+            \quad\Longrightarrow\quad
+      \|E_L\xi_L\|\longrightarrow0 .
+\end{equation}
+The disk is fixed in macroscopic coordinates. The test inside it may vary with the lattice. This allows a joint event detecting a delocalized violation. The ports $P$ exempt only the marked points. No charge type has been put there by definition.
+
+\begin{lemma}[Transport and local checks]\label{vaclemma}
+An admissible spectral flow takes $\K_{\omega_0}^{\rm ord}(U;P)$ onto $\K_{\omega_s}^{\rm ord}(U;P)$. At the toric-code point~\eqref{vac} is equivalent to
+\begin{equation}\label{clean}
+         \|(1-Q_K)\xi_L\|\to0\qquad (K\Subset U\setminus P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pull back an endpoint effect and truncate it by a positive unital conditional expectation into a slightly larger port-free disk. The norm error in~\eqref{tail} tends to zero and the expectation at the initial endpoint does too. This proves one inclusion. Apply the inverse to obtain the other. At $H_0$ cover a compact set by finitely many small disks and test the joint violation projection within each. Commutativity and the union bound give~\eqref{clean}. Conversely, for a test in $D$ use a slightly larger clean disk and apply~\eqref{diskcomp} to $E_L^2\le E_L$. The error from projecting the vector to the clean disk tends to zero.
+\end{proof}
+
+There is also a finite-volume bound. For $D^-\Subset D\Subset D^+$ let $Q_\pm^s=V_sQ_{D^\pm}V_s^\dagger$, $\ell_\pm=\|(1-Q_\pm^s)\psi\|$ and $\delta_s=\tfrac12\|\rho_D^\psi-\omega_s|_D\|_1$ for a unit vector $\psi$. Allow room for the check footprints and a truncation of error $\epsilon$ in each margin. Then
+\begin{equation}\label{tv}
+                   \ell_-^2\le\delta_s+2\epsilon,\qquad
+                   \delta_s\le\ell_++2\epsilon .
+\end{equation}
+For the first inequality localize $1-Q_-^s$ to $D$. Its vacuum probability is at most $\epsilon$. For the second, projecting $\psi$ into $Q_+^s$ and normalizing changes the pure-state trace distance by $\ell_+$ (the bound is trivial if $\ell_+=1$). Pull any effect on $D$ back to the fixed point, truncate inside $D^+$ and use~\eqref{diskcomp}. The two expectation comparisons cost $2\epsilon$. Thus vacuum tests from any state in the isolated band give the same limiting condition in this phase.
+
+\begin{prop}[Intrinsic response equality]\label{intrinsic}
+Let $G,G'$ come from supported loops at $H_1$. They have the same projective response in one, equivalently in every, calibration if and only if there are phases $u_L$ such that
+\begin{equation}\label{intrins}
+  \|(G_L-u_LG'_L)\xi_L\|\to0
+    \quad\text{for every }[\xi_L]\in
+      \K_{\omega_1}^{\rm ord}(\operatorname{int}R_3;\varnothing).
+\end{equation}
+The same sequence of phases must work for all the inputs.
+\end{prop}
+\begin{proof}
+Pull back by any $V_1$. If the labels agree, repeat the isolation estimate in a slightly smaller test collar still containing $R_2$ with room. The labels agree with those on the original collar by Proposition~\ref{incl}. By~\eqref{clean} the pulled-back inputs asymptotically satisfy all the checks of this smaller collar. The two estimates there give common phases proving~\eqref{intrins}. Conversely every sequence of unit vectors in $V_1 Q V_1^\dagger$ passes~\eqref{vac}. If the corresponding operator norm did not vanish, one could choose a witnessing vector at every size along a bad subsequence. This contradicts~\eqref{intrins}. The criterion itself contains no preparation path.
+\end{proof}
+
+\subsection{Approximate disk constancy and exterior detection}
+For a fixed finite collection of experiments, use uniformly bounded maps and permit support enlargement by $r_L=o(L)$ with tails tending to zero. At finite size a useful form of disk constancy asks that reuse be asymptotically isometric on the specified channels, that each unit-ball map on old inputs be approximable from the smaller disk, and that each selected input be movable there by an approximate unitary. A quantitative form of exterior detection is
+\begin{equation}\label{tomography}
+   \|f_L\|_{\rm source}\le
+      C\sup_{c,\alpha,\beta}\bigl|
+       \langle\beta,(f_L\sqcup1_c)\alpha\rangle\bigr|+o(1)
+\end{equation}
+with normalized tests, uniform on the chosen finite system. For direct sums one permits coherent auxiliary channels. In the toric-code sharp sectors below one can take $C=1$ in the limiting operator norm. A fixed positive threshold for identifying maps need not be transitive. Null sequences give an equivalence relation compatible with bounded composition. For a growing number $m_L$ of contractive steps a sufficient additional condition is $m_L\epsilon_L\to0$.
+
+\section{Two extensions and a distinction}\label{extensions}
+
+\subsection{Finite Abelian doubles}
+Let $D$ now be a finite Abelian group and put $\widehat D=\Hom(D,\Uone)$. The edge Hilbert space is $\C[D]$. With directed edges define
+$X_g|a\rangle=|g+a\rangle$ and $Z_\chi|a\rangle=\chi(a)|a\rangle$.
+Take the vertex averages of the signed $X_g$ products and plaquette averages of the oriented $Z_\chi$ products as commuting vacuum projections. Put $A_D=D\oplus\widehat D$.
+
+\begin{cor}\label{finiteabelian}
+The supported projective responses at this fixed point, with convergent crossing tests, form $H_1(R;A_D)$. In the weak regime of Theorem~\ref{weakthm} they have uniformly finite-range realizations at the perturbed base point as well.
+\end{cor}
+\begin{proof}
+The edge Weyl operators are a trace-orthogonal basis. Compression fixes the boundaries of the two kinds of chains, now with coefficients in $\widehat D$ and $D$. Cycles modulo check products give the two corresponding first homology groups, and the same disk filling proof applies. Use directed test arcs with both kinds of generators. The crossing characters separate by the perfect pairing
+\[
+           B((g,\chi),(h,\eta))=\chi(h)\eta(g)
+\]
+and the signed intersection of a relative arc with an absolute cycle. Orient the strings consistently, reversing a character on reversing a crossing. Separation follows, for instance, using integral arc and cycle bases for the surface with boundary.
+
+For a crossing automorphism of order dividing $m$, iterate~\eqref{epsstar} to obtain $|1-\mu^m|=o(1)$ since $\|Y\|_Q\to1$. Take the nearest $m$th root $\zeta$ and apply the contraction $m^{-1}\sum_{j=0}^{m-1}\zeta^{-j}\Gamma_T^j$. It changes $Y$ by $o(1)$. The commuting projections have nonzero joint result for large $L$ and leave a single label. Realize each representative by the product of its one-edge Weyl factors, using self-adjoint logarithms of norm at most $\pi$ for the path. The endpoint commutes with the checks. The term removal argument then applies verbatim.
+\end{proof}
+
+\subsection{A categorical crossing condition}
+There is a useful version of the crossing argument with noninvertible particle labels. It concerns a specified process theory. A microscopic realization of the crossing condition is an additional problem.
+
+\begin{prop}\label{categorical}
+In the modular planar theory of Paper~I, let $R$ be a disk with $h$ holes. For each hole choose a separated arc to the exterior. Consider unitary blank operations $u$ on $R$ with the following property. For each simple $x$, a pair creation $t_{j,x}$ along the $j$th arc obeys
+\begin{equation}\label{catcross}
+         (u\sqcup 1_{x,x^\vee})\,t_{j,x}
+                    =\lambda_j(x)t_{j,x}\,u
+\end{equation}
+in the ambient disk, also with every disjoint spectator list, and with the same phase on nearby parallel arcs after local endpoint identifications. Their classes modulo scalar phase are $\Inv(\cC)^h$.
+\end{prop}
+\begin{proof}
+Normalize the empty disk reading to one. Create parallel $x,y$ pairs. At the two ends project onto a channel $z\to x\otimes y$ and its dual. This produces a nonzero multiple of the $z$ cup by the conjugate equations and the isometry of that channel. The projections are exterior, so $N_{xy}^z>0$ implies $\lambda_j(z)=\lambda_j(x)\lambda_j(y)$. Hence $x\mapsto d_x\lambda_j(x)$ is a one-dimensional fusion-ring character. By modular diagonalization~\cite{DGNO} it is $S_{xb}/S_{0b}$ for a column of the unitary $S$-matrix. Column normalization gives
+$1=|S_{0b}|^2\sum_x d_x^2=d_b^2$.
+Thus $b$ is invertible. Its oriented Wilson loop gives the required character, with the opposite orientation giving its inverse.
+
+For simple probes in all holes, start with the separate pair cups and act on the exterior partners by arbitrary fusion maps. Rigidity identifies those maps with the whole vacuum preparation space. Equation~\eqref{catcross} and disjoint commutation fix the action there, even with fusion multiplicities. Decompose general exterior lists into simple channels. Exterior detection identifies $u$ with the product of the indicated loops.
+\end{proof}
+In one hole the count is four for the toric code, two for Ising and one for Fibonacci. The proposition makes no claim that every categorical unitary lifts to a Hamiltonian loop in these models.
+
+\subsection{Allowing the entire torus to vary}
+The boundary assumption is essential to the relative-arc proof. For comparison, in a stabilized toric code add one identical product-state qubit to each edge. Apply Hadamards on the physical layer, then permute its edges by
+\[
+            h_{ij}\longmapsto v_{i+1,j},\qquad
+            v_{ij}\longmapsto h_{i,j+1},
+\]
+where $h_{ij},v_{ij}$ start at $(i,j)$ and point right and up. Stars become plaquettes and plaquettes become translated stars. Implement this permutation $\pi$ by swapping the physical qubit at $k$ with the auxiliary qubit at $\pi(k)$, then swapping the layers sitewise. These two disjoint-gate layers implement $\pi$ and $\pi^{-1}$ on the respective layers. The auxiliary Hamiltonian is unchanged. Continuously conjugating by the gates produces an isospectral global loop with an explicit lift exchanging the two string types. This example concerns a relabeling of charges, studied more generally in~\cite{AWH,OAT,LS}. A supported loop as in Theorem~\ref{resp} fixes a distant disk pointwise in the limit. A global permutation is a different observable.
+
+\appendix
+\section{Finite point processes in the endpoint vacuum}\label{ports}
+This appendix shows how the vacuum test leads to an actual system of processes. We restrict to planar regions in a fixed coordinate window of the torus. This leaves room outside the window to balance any specified total charge. Start with regular open regions, the interiors of collared compact surfaces with disjoint closures.
+
+\subsection{The raw system and its transport}
+To work over scalar field $\C$, choose a free ultrafilter $\mathfrak u$ on sizes. Take the Hilbert ultraproduct of the finite-volume Hilbert spaces, that is, bounded sequences modulo $\lim_{\mathfrak u}\|\xi_L\|=0$ with the ultralimit inner product. Define $\K_\omega(U;P)$ by replacing both limits in~\eqref{vac} with these limits. This is a closed subspace. The proof of Lemma~\ref{vaclemma} applies. The ordinary limit in the classification of loops is unchanged.
+
+Objects of $\raw_\omega(U)$ are finite port sets. A map $P\to P'$ is represented by a uniformly bounded operator sequence $t$ supported in some fixed $K\Subset U$. For every larger region $V\supseteq U$, including $U$, and every finite spectator set $S\subset V\setminus U$, impose
+\begin{align}
+ t\K_\omega(V;P\cup S)&\subseteq\K_\omega(V;P'\cup S),\nonumber\\
+ t^\dagger\K_\omega(V;P'\cup S)&\subseteq\K_\omega(V;P\cup S).\label{raw}
+\end{align}
+Identify representatives by their action on $\K_\omega(U;P)$. This quotient uses the local source space itself. Exterior tomography will be a result. Indeed the enlarged source with spectators is a subspace of the original source because the original port-free disk tests are still permitted. Equality therefore survives reuse. Both conditions in~\eqref{raw} ensure that the restricted adjoint is the adjoint of the restriction. Composition is immediate. Disjoint representatives commute eventually and each may be applied with the other input as spectator.
+
+Allow finite sums and orthogonal projection images. On a disk call a nonzero projection $p$ simple if its corner of the endomorphism algebra is $\C p$. Let $\PP^{\rm fin}_\omega(U)$ be the full category generated by disjoint placements of simple disk channels and the blank under finite sums and summands. Keeping the full map spaces is important in a region with holes.
+
+\begin{prop}\label{transportapp}
+For any admissible path the endpoint systems $\raw_{\omega_0}$ and $\raw_{\omega_1}$ are isometrically dagger isomorphic via conjugation in the ultraproduct. The finite point systems are equivalent, compatibly with reuse, disjoint placement and vacuum readings.
+\end{prop}
+\begin{proof}
+A conjugated representative has a compactly supported representative in $U$ by~\eqref{tail}, enlarging its old compact support slightly. The difference is zero in ultraproduct norm. Lemma~\ref{vaclemma} holds simultaneously for all the backgrounds in~\eqref{raw}, giving the two inclusions and preserving zero maps. Conjugation by the inverse gives the inverse on classes. For an inclusion $U\subset V$ the square
+\[
+\begin{tikzcd}[row sep=15pt,column sep=54pt]
+ \raw_{\omega_0}(U)\arrow[r]\arrow[d,"\Ad V_1"']&
+ \raw_{\omega_0}(V)\arrow[d,"\Ad V_1"]\\
+ \raw_{\omega_1}(U)\arrow[r]&\raw_{\omega_1}(V)
+\end{tikzcd}
+\]
+commutes strictly on classes, since both paths are restrictions of the same operator. Products and vacuum contractions obey the same comparison. Conjugation preserves simple corners. Choosing representatives of projection images replaces strict equality by a natural unitary comparison. There is no assumption of an isolated excited band.
+\end{proof}
+
+\subsection{All maps between sharp endpoints}
+At the fixed point, for each port choose the closest vertex and plaquette and prescribe the signs corresponding to $a_p\in A$. In a small disk around each port impose these signs and all the remaining checks there with sign $+1$. The product $p_a$ is a projection satisfying~\eqref{raw}. Its class is independent of the radius, by~\eqref{clean} on the compact ring between two choices. Its image is written $[a]$. A zero port can be removed using the projection and its inclusion. Any finite assignment is physically possible by balancing the two total parities outside the window.
+
+\begin{lemma}\label{sharp}
+For a regular planar region $U$ with $h=b_1(U)$ and two such assignments,
+\[
+ \dim_\C\Hom_U([a],[b])=
+ \begin{cases}
+ 4^h &\text{if the total charges agree on each component of }U,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+In the first case choose a connecting string $T$ and commuting self-adjoint Wilson representatives $W_\lambda$ indexed by $A^h$. There are coherent exterior readings with
+\begin{equation}\label{fourier}
+ \begin{split}
+ f&=T\sum_\lambda c_\lambda W_\lambda,\qquad
+ r_f(\rho)=\sum_\lambda c_\lambda
+ (-1)^{\sum_j(\lambda_{j,e}\rho_{j,m}+\lambda_{j,m}\rho_{j,e})},\\
+ \|f\|&=\max_{\rho\in A^h}|r_f(\rho)|.
+ \end{split}
+\end{equation}
+The displayed operators stand for their source and target corners.
+\end{lemma}
+\begin{proof}
+Choose a collared compact core $F\Subset U$ carrying the topology, the endpoints and the support of a fixed representative, with a further margin around them. On the allowed sharp source the action agrees with $Q_F^b t Q_F^a$, where these projections fix all indicated check signs. Indeed the source is clean away from its ports and the target condition in~\eqref{raw} imposes the analogous restriction after the map. A Pauli product $X(x)Z(z)$ survives only when
+\[
+            \partial z=a_e+b_e,\qquad
+            \partial^\vee x=a_m+b_m
+\]
+on the primal and dual lattices. No artificial boundary endpoints occur since all nearby checks are inside $F$. Thus component totals must match. Given one solution, any other differs by two cycles. Filling homologous differences inside $F$ reduces the compression to the indicated $4^h$ terms, with prescribed signs when a filling surrounds an endpoint. As in~\eqref{orthogonal}, normalized trace on the sharp projected space separates the coefficients before taking limits. They are uniformly bounded by the representative norm, so each has an ultralimit.
+
+In the plane closed curves have zero mod-two intersection. We may choose commuting involutive representatives. Use as coordinates the mod-two winding numbers on each bounded complementary component, including for nested regions. These are independent by planar duality, or by successively subtracting the loops around the boundary components of the nested regions. Place a spectator of charge $\rho_j$ in each bounded complementary component and the remaining balancing charge in the outside component. Create the whole input by strings in the ambient disk and use the same preparation followed by $T$ for readout. The fixed signs due to the input can be absorbed in the choices of the generators. Primal-dual crossing then gives~\eqref{fourier}. Every such reading is a matrix element on allowed vectors. Conversely the joint spectrum of the commuting involutions is contained in the sign table displayed there. These two inequalities give the norm formula. The finite Fourier transform is invertible, proving independence on the actual source and the dimension formula.
+\end{proof}
+
+\subsection{Why an unrestricted port adds no fifth simple charge}
+\begin{lemma}\label{cloud}
+On a disk, every nonzero projection on a finite sum of raw inputs receives a nonzero map from some single sharp charge. Consequently the simple disk channels have exactly the four isomorphism classes $0,e,m,e+m$.
+\end{lemma}
+\begin{proof}
+Take a nonzero positive diagonal corner $t$ of the projection, on ports $P$. We can use positive representatives by taking the corresponding diagonal entry of $p^\dagger p$. Choose a unit vector $\xi$ in the allowed source on which the expectation is positive. Let a compact disk $F$ contain all the supports, ports and an extra reference point $z$ with room to spare.
+
+For each fixed $k$ impose all checks in $F$ away from radius $1/k$ neighborhoods of $P$. Their joint violation probability tends to zero along $\mathfrak u$. Choose $k_L\to_{\mathfrak u}\infty$, $k_L\le\sqrt L$, such that the same holds for radius $1/k_L$. For example take the largest $k\le\sqrt L$ for which the first $k$ violation probabilities are all below $1/k$, with a default of one. Projecting the witness into this space changes its class by zero. Call the finite-size space $M_L$.
+
+Decompose $M_L$ by the complete syndrome $\sigma$ in the shrinking neighborhoods. For each $\sigma$ of total charge $r$ choose a Pauli string $T_\sigma$ from the reference syndrome $r$ at $z$ to $\sigma$ inside a smaller disk in $F$. In these coordinates the exact compression is
+\begin{equation}\label{cloudmatrix}
+        P_{M_L}t_LP_{M_L}=\bigoplus_{r\in A} C_{r,L}\otimes I_{r,L}.
+\end{equation}
+Indeed, transform each matrix entry back by its two strings. Different total charges give zero, and equal charges leave only the scalar disk compression with the prescribed reference signs. $I_{r,L}$ acts on the entire reference code, including its exterior degrees of freedom. This entrywise equality is exact regardless of the growing matrix size.
+
+Some fixed $r$ has a largest eigenvalue of $C_{r,L}\ge0$ bounded away from zero along $\mathfrak u$. With a corresponding unit eigenvector $u_L$ set
+\[
+         v_L=\sum_{\sigma:\,|\sigma|=r}(u_L)_\sigma
+                         T_\sigma Q_F^r .
+\]
+Use zero on any exceptional sizes. This is a contraction by orthogonality of the images. It and its adjoint satisfy~\eqref{raw} between the indicated sharp and raw inputs. Away from $z$ and the shrinking neighborhoods the strings do not change check signs, and the reference projection imposes the specified signs in $F$. In the forward direction the reference defect is removed, and in the reverse direction $Q_F^r$ enforces cleanliness even at the old ports. These statements hold on every compact test set away from the target ports and spectators. Equation~\eqref{cloudmatrix} gives a nonzero compression of $t$ along $v$. Composing with the original projection and summand inclusion yields the desired map. If the projection is simple, both endomorphism corners are scalar by Lemma~\ref{sharp} and the hypothesis. A nonzero map between them normalizes to a unitary.
+\end{proof}
+
+\begin{cor}\label{phase}
+At every admissibly connected endpoint the finite point system on planar regions is equivalent to the toric-code diagram theory. It satisfies disk constancy, exterior detection and independent winding. Its equivalence class is independent of the ultrafilter.
+\end{cor}
+\begin{proof}
+Lemma~\ref{sharp} on a disk gives full faithfulness of enlargement and unitary relocation of a total charge. Lemma~\ref{cloud} exhausts the simple objects, and decomposition into these labels on the finite sector is immediate from the sharp disk calculation. The vacuum is simple and the operator representation gives positivity. Formula~\eqref{fourier} proves separation and the winding test. For sums, fixed component totals give matrix blocks, each tested with coherent combinations of the corresponding preparations. This also proves the norm version~\eqref{tomography} on the limiting finite channels by taking unit vectors for the largest matrix block. Corners are obtained by insertion and projection.
+
+Electric strings use only $Z$ and magnetic strings only $X$. Re-pairing the paths of an exchange of identical pure charges leaves contractible strings with no opposite flux, giving self-exchange $+1$ for each type. One transverse crossing contributes $-1$. Thus the self-exchange is $q(a,b)=(-1)^{ab}$, independent of the limit choice. The disk category is the corresponding pointed braided category~\cite{DGNO}. Every map in~\eqref{fourier} comes from a compact set of strings. Relations, including their signs, are witnessed by finitely many compact fillings. This verifies finite support for regular regions, and we take filtered extension for arbitrary planar open sets. Paper~I now identifies the regional system with the same diagram theory for every $\mathfrak u$. Apply Proposition~\ref{transportapp} at other endpoints.
+\end{proof}
+This conclusion concerns equivalence classes of systems. A particular oscillating sequence of scalars may still have different ultralimits. On sharp channels ordinary convergence of all the Fourier readings suffices for ordinary convergence of the coordinates.
+\section{Failure of a strict support rule under a weak field}\label{strict}
+We give an example on the original edge spins for which the exact support of a reduced density matrix is too sensitive. It also explains why the probability limit in~\eqref{vac} matters.
+
+\begin{prop}\label{rankfail}
+For even $L$, let $h_{ij},v_{ij}$ be as above, and let $B_{ij}$ use the lower left corner $(i,j)$. Take $1\le i,j\le L$ with periodic coordinates and
+\begin{equation}\label{field}
+ H_L(g)=H_0-g\sum_{j=1}^L\sum_{i=1}^{L-1}
+             (Z_{h_{ij}}+X_{v_{i+1,j}}),\qquad 0\le g\le g_*<1 .
+\end{equation}
+The ground space is exactly four dimensional and the gap is at least $2(1-g_*)$. For every $g>0$ the normalized ground projection has faithful reduction to the strip of edges $h_{ij},v_{ij}$ with $2\le i\le L/2-1$. At $g=0$ a disk in the strip containing a whole check has a nonfaithful reduction.
+\end{prop}
+\begin{proof}
+\emph{Reduction to open chains.}
+The missing fields along a seam make the chains open. The row signs of
+$C_j=\prod_i Z_{h_{ij}}$ and $D_j=\prod_i X_{v_{ij}}$
+are independent commuting conserved variables $c_j,d_j$. Using abstract chain Pauli matrices $Z_i,X_i$, we identify the generators in a fixed sign sector by
+\[
+\begin{array}{c|ccc}
+ & Z_i & X_i X_{i+1}\quad(i<L)&\prod_i Z_i\\ \hline
+ e & A_{ij}& Z_{h_{ij}}& d_{j-1}d_j\\
+ m & B_{ij}& X_{v_{i+1,j}}& c_jc_{j+1}.
+\end{array}
+\]
+Multiplying checks along a row gives the last column. A bond anticommutes just with the two adjacent diagonal generators in its chain. Distinct chain algebras commute. In fixed parity the $Z_i$ generate every diagonal projection and adjacent flips connect all configurations of that parity. Ordered monomials have at most $2^{2(L-1)}$ possibilities, so the relations present the full chain matrix algebra of size $2^{L-1}$. The tensor product of the $2L$ algebras has irreducible dimension $2^{2L(L-1)}$, equal to the physical sector dimension. There is no multiplicity. For related field-induced chains see~\cite{SBD}.
+
+The unrestricted chain Hamiltonian is
+$K_L=-\sum_i Z_i-g\sum_{i<L}X_iX_{i+1}$.
+With $a_i=(\prod_{k<i}Z_k)X_i$, $b_i=(\prod_{k<i}Z_k)Y_i$ it becomes
+$i\sum_i a_i b_i+ig\sum_{i<L} b_i a_{i+1}$. The matrix between the two Majorana families is $1-gS$ for a one-sided shift $S$. Its singular values are at least $1-g$. Separate orthogonal changes of the two families yield independent commuting two-level terms with excitation costs at least $2(1-g)$. The unrestricted ground state is unique and by continuity has even parity throughout. All row parities are even exactly when the $c_j$ are constant and the $d_j$ are constant. This gives the four choices and the gap.
+
+\emph{Full rank on a half chain.}
+Put $\ell=L/2$ and reverse the order of the right half. The ground state as a matrix $M$ of coefficients satisfies
+\[
+            KM+MK-gXMX=E M,\qquad K=K_\ell,\quad X=X_\ell .
+\]
+Use a real product basis diagonalizing the $X_i$. Imaginary-time evolution preserves the cone of positive semidefinite matrices. The two parts act by $M\mapsto e^{-tK}Me^{-tK}$ and the exponential of $tg(M\mapsto XMX)$, a positive sum of conjugations. Apply the product formula. In the chosen basis the $-Z_i$ terms connect all configurations by negative off-diagonal entries. The unique ground vector has strictly positive coordinates and hence nonzero overlap with the identity matrix. Long imaginary time starting from the identity gives $M\ge0$ after normalization.
+
+If $Mv=0$, sandwiching the equation with $v$ gives $MXv=0$ since $g>0$. Acting on $v$ next gives $MKv=0$. But $K,X_\ell$ generate the whole half-chain algebra. Commuting $K$ with $X_\ell$ gives $Y_\ell$ up to a nonzero factor, hence also $Z_\ell$. Commuting with $Z_\ell$ extracts $X_{\ell-1}Y_\ell$. Remove the last site and repeat. Thus the kernel vanishes and $MM^\dagger$ has full rank.
+
+\emph{Returning to the physical strip.}
+Take any positive nonzero operator $O$ on the specified strip. Average by conjugation with all $C_j,D_j$ to obtain $\overline O$. Its expectation in the all-positive sign ground state is unchanged. For the projection $P_+$ onto the all-positive row sector,
+$\Tr(P_+\overline O)=2^{-2L}\Tr O>0$,
+since every nonidentity product of the row symmetries has support beyond the strip.
+
+Each surviving Pauli term has even horizontal $X$ parity and even vertical $Z$ parity in each row, counting both components of $Y$. Pair horizontal $X$ factors with products of intervening stars, leaving only extra vertical $X$ factors. Pair vertical $Z$ factors by intervening plaquettes, leaving extra horizontal $Z$ factors. The remaining factors are exactly the bonds in the table. The margins $2\le i\le\ell-1$ keep all the required generators in the left halves. Thus the restriction is represented by an element of the tensor product of the parity-preserving left-half algebras. Restriction to even full chains is faithful on that algebra, since every left parity can be balanced on the right. The represented element is therefore positive and nonzero. Full rank on every half chain implies positive expectation in the product of chain ground states. This proves faithfulness in one ground state and hence in the normalized ground projection. At $g=0$ any check violation inside the disk has zero probability.
+\end{proof}
+
+For a strict rule, take the blank space on a disk to be the range of its vacuum reduced density matrix tensored with the outside Hilbert space. Allow disk matrices that, together with their adjoints, preserve these spaces on the disk and on all larger permitted disks in the strip, and quotient by their action on the blank. At $g=0$ use a larger disk with room around the support. Its blank satisfies all inner checks. Disk compression and preservation force scalar action there and in particular on all ground vectors. By the definition of reduced support this gives the same scalar on the smaller blank. For $g>0$ each disk blank is the whole space by Proposition~\ref{rankfail}. Its endomorphisms are the entire disk matrix algebra. Enlarging a disk then introduces new matrices, violating full faithfulness. This example tests an exact-zero criterion. It is consistent with~\eqref{tv}, which supplies no size-independent lower bound on the smallest positive eigenvalue.
+\begin{thebibliography}{99}
+\bibitem{AWH} D.~Aasen, Z.~Wang and M.~B.~Hastings, \emph{Adiabatic paths of Hamiltonians, symmetries of topological order, and automorphism codes}, \arx{2203.11137}.
+\bibitem{BMNS} S.~Bachmann, S.~Michalakis, B.~Nachtergaele and R.~Sims, \emph{Automorphic equivalence within gapped phases of quantum lattice systems}, \arx{1102.0842}.
+\bibitem{Bever} M.~E.~Beverland, O.~Buerschaper, R.~Koenig, F.~Pastawski, J.~Preskill and S.~Sijher, \emph{Protected gates for topological quantum field theories}, \arx{1409.3898}.
+\bibitem{BHM} S.~Bravyi, M.~B.~Hastings and S.~Michalakis, \emph{Topological quantum order: stability under local perturbations}, \arx{1001.0344}.
+\bibitem{CNN} M.~Cha, P.~Naaijkens and B.~Nachtergaele, \emph{On the stability of charges in infinite quantum spin systems}, \arx{1804.03203}.
+\bibitem{DGNO} V.~Drinfeld, S.~Gelaki, D.~Nikshych and V.~Ostrik, \emph{On braided fusion categories I}, \arx{0906.0620}.
+\bibitem{Haah} J.~Haah, \emph{An invariant of topologically ordered states under local unitary transformations}, \arx{1407.2926}.
+\bibitem{KN} K.~Kato and P.~Naaijkens, \emph{An entropic invariant for 2D gapped quantum phases}, \arx{1810.02376}.
+\bibitem{Kit} A.~Yu.~Kitaev, \emph{Fault-tolerant quantum computation by anyons}, \arx{quant-ph/9707021}.
+\bibitem{I} \seriesref{Local Processes, Braiding, and Planar Excision}{I}{01-geometric-axioms}
+\bibitem{LS} Y.~Li and Z.~Song, \emph{Anyon permutations in quantum double models through constant-depth circuits}, \arx{2602.10110}.
+\bibitem{OAT} S.~Ohyama, T.~Ando and R.~Thorngren, \emph{Parameterized families of toric code phase: $em$-duality family and higher-order anyon pumping}, \arx{2605.03891}.
+\bibitem{SBD} V.~Srivastav, U.~Bhattacharya and A.~Dutta, \emph{Dynamical quantum phase transitions in extended toric-code models}, \arx{1809.06095}.
+\bibitem{WB} P.~Webster and S.~D.~Bartlett, \emph{Locality-preserving logical operators in topological stabiliser codes}, \arx{1709.00020}.
+\end{thebibliography}
+\end{document}
