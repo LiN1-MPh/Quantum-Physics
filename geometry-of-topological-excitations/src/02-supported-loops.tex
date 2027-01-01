@@ -69,9 +69,11 @@ $\prod_L H_1(R;A)\big/\bigoplus_L H_1(R;A)$.
 A controlled homotopy of loops preserves the response. The converse is not required for~\eqref{responsegroup}. The object classified here is the image in projective actions on a local vacuum. It is also important to specify the continuation convention. The result concerns local lifts of the isolated spectral band. It does not identify those lifts on arbitrary excited inputs with uncorrected real-time evolution.
 
 \subsection{Relation to earlier work}
-The model and its ribbon operators originate in Kitaev's construction~\cite{Kit}. We use spectral stability for weak perturbations~\cite{BHM} and the quasi-local spectral flow of Bachmann, Michalakis, Nachtergaele and Sims~\cite{BMNS}. Cha, Naaijkens and Nachtergaele~\cite{CNN} treat the stability of localized charges in infinite spin systems, including Abelian quantum doubles. Evaluating a whole algebra in a thickened region is closely related to stable logical algebras and entropic invariants~\cite{Haah,KN}. Restrictions on protected and locality-preserving logical operations appear in~\cite{Bever,WB}.
+The model and its ribbon operators originate in Kitaev's construction~\cite{Kit}. Weak perturbations and transport of spectral bands are treated in~\cite{BHM,BMNS}. Cha, Naaijkens and Nachtergaele~\cite[Theorem 5.6]{CNN} prove stability of the braided category of localized charges for Abelian quantum doubles. Regional operator algebras and their quotients already occur in~\cite{Haah,KN}. For example, the stable annular algebra under the hypotheses of~\cite[Corollary II.4]{KN} is Abelian.
 
-Loops of Hamiltonians, anyon permutations and pumping phenomena have been studied in~\cite{AWH,OAT,LS}. We keep the support fixed as part of the observable. For example, filling one hole takes a particular subgroup of responses to zero. This furnishes a test of the regional viewpoint of Paper~I~\cite{I}. The endpoint construction in Section~\ref{endpoint} and Appendix~\ref{ports} also supplies a microscopic interpretation of disk constancy and exterior detection in that paper.
+There are strong constraints on logical gates. Beverland et al.~\cite[Theorem 7.1]{Bever} obtain a homology-preserving Clifford bound for Abelian TQFT codes. Webster and Bartlett~\cite[Theorem 1]{WB} relate gate level to support dimension in topological stabilizer codes. Ehara and Haruna~\cite[Theorem 3]{EH} bound spread-limited logical gates by a relative Clifford hierarchy using correctable intersections. Our allowed support can have full spatial dimension. We ask for an action on all locally clean inputs, including those with arbitrary excitations beyond the test collar. A loop around a contractible hole can be scalar on the global code while non-scalar on this larger space. The passage from global band preservation to a common Wilson expansion on several local sectors is the main estimate here. The transverse strings change the tested sector, so they cannot be treated as logical gates on that sector.
+
+Other loop observables include charge transport indices in the presence of a conservation law~\cite{BBDF} and anyon permutations or pumps in families of Hamiltonians~\cite{AWH,OAT,LS}. We retain the variation region and compute the induced maps when this region grows. This gives a microscopic test of the regional viewpoint of Paper~I~\cite{I}. Section~\ref{endpoint} and Appendix~\ref{ports} relate disk constancy and exterior detection to local vacuum tests.
 
 \section{Two locality estimates and a disk identity}
 We record the quantitative input, including a distinction that matters for the classification.
@@ -95,7 +97,7 @@ $\widehat F(\nu)=\int e^{it\nu}F(t)\,dt=i/\nu$ for $|\nu|\ge\gamma$, with a smoo
  D_s=\int F(t)e^{itH_s}\dot H_s e^{-itH_s}\,dt,\qquad
                  \partial_s V_s=iD_s V_s .
 \]
-The cross-band matrix elements give $\partial_s P_s=i[D_s,P_s]$, allowing a split band. The spectral flow construction and its Lieb--Robinson bound are given in~\cite[Proposition 2.4 and Theorem 4.5]{BMNS}. For clarity, localize the integral of each derivative term by a conditional expectation. For $|t|<r/(2v)$ use the finite-range light cone, and for larger $|t|$ use the filter tail. The error per term is bounded by $C_N\|\dot h_Z\|(1+r)^{-N}$. Successive differences of the localized terms give an interaction with all polynomial moments. Applying the spectral-flow locality bound for bounded parameter time gives~\eqref{tail}, also for the inverse. We used the coarse volume estimate $|X|\le 2L^2$. If every derivative term lies in $R$, the sum of the truncated generators is self-adjoint in $N_r(R)$ and its norm error is bounded by the sum of the preceding tails. Duhamel's inequality gives~\eqref{whole}.
+The cross-band matrix elements give $\partial_s P_s=i[D_s,P_s]$, allowing a split band. The spectral flow construction and its Lieb--Robinson bound are given in~\cite[Proposition 2.4 and Theorem 4.5]{BMNS}. For clarity, localize the integral of each derivative term by a conditional expectation. For $|t|<r/(2v)$ use the finite-range light cone, and for larger $|t|$ use the filter tail. The error per term is bounded by $C_N\|\dot h_Z\|(1+r)^{-N}$. Successive differences of the localized terms give an interaction with all polynomial moments. Applying the spectral-flow locality bound for bounded parameter time gives~\eqref{tail}, also for the inverse. Before the coarse substitution $|X|\le 2L^2$ the right side is $C_N |X|(1+r)^{-N}$, by summing the spatial decay from each site of $X$ and increasing the decay exponent. If every derivative term lies in $R$, the sum of the truncated generators is self-adjoint in $N_r(R)$ and its norm error is bounded by the sum of the preceding tails. Duhamel's inequality gives~\eqref{whole}.
 \end{proof}
 
 We may take $r=L^\delta$, $0<\delta<1$. The relative widening then tends to zero and the error decays faster than any fixed inverse power. A fixed finite number of compositions has the same property by allocating part of the margin to each map. In particular, truncations may be chosen in fixed slightly larger regions.
@@ -232,7 +234,7 @@ For nested choices of collars about one region, the larger test region defines a
 For the inclusion of an annulus in the disk obtained by filling the hole, the map takes all four classes to zero. On the other hand, including it in a larger annulus with the same core circle preserves the four classes. The square retains more information than the abstract cardinalities.
 
 \section{Changing the base Hamiltonian}\label{weak}
-Fix an admissible path from $H_0$ to $H_1$ with flow $V_s$. For an $R$-supported loop based at $H_1$ let $G$ denote its endpoint. The pulled-back unitary $V_1^\dagger G V_1$ preserves $P_0$. Conjugate a truncation of $G$ using~\eqref{tail}, allocating two successive margins. This proves the needed version of~\eqref{whole}, even though $V_1$ itself need not be concentrated near $R$. The two-sided conjugation bound follows by composition. The proof of Lemma~\ref{isolate} applies. Thus the response group at $H_1$ embeds into $H_1(R;A)$ in this calibration, with the local code $V_1 Q V_1^\dagger$. Section~\ref{endpoint} gives a path-independent criterion for equality of responses.
+Fix an admissible path from $H_0$ to $H_1$ with flow $V_s$. For an $R$-supported loop based at $H_1$ let $G$ denote its endpoint. The pulled-back unitary $V_1^\dagger G V_1$ preserves $P_0$. Conjugate a truncation of $G$ using~\eqref{tail}, allocating two successive margins. This proves the needed version of~\eqref{whole}, even though $V_1$ itself need not be concentrated near $R$. The two-sided conjugation bound follows by composition. The proof of Lemma~\ref{isolate} applies. In this calibration use the code $V_1 Q V_1^\dagger$ and dressed tests $V_1TV_1^\dagger$. The responses with convergent readings embed into $H_1(R;A)$, and all responses embed into the sequence quotient of Theorem~\ref{resp}. For example, alternating the identity and a nonzero Wilson label with lattice size already precludes convergence at $H_0$. Equality of two responses has a path-independent criterion (Section~\ref{endpoint}). Choosing names for the charges across sizes involves a further choice (Section~\ref{global}).
 
 \begin{theorem}[Uniformly weak perturbations]\label{weakthm}
 Suppose $H_1=H_0+\sum_Z v_Z$ is finite range with bounded local strength and the isolated four-dimensional band has a uniform gap for every $H_0+\sum_Z t_Zv_Z$, $0\le t_Z\le1$. Calibrate by the straight path. All classes in~\eqref{responsegroup} are realized by admissible supported loops based at $H_1$. In contrast, any loop contained in a uniformly gapped convex set of interactions containing its base point has zero response if the linear contraction has the same uniform local bounds.
@@ -247,10 +249,10 @@ $H_{u,t}=H_{\rm base}+u(H_t-H_{\rm base})$ and apply the same separation argumen
 The all-coefficients hypothesis holds, for example, in the sufficiently small interaction balls covered by the stability theorem of Bravyi, Hastings and Michalakis~\cite[Theorem 1]{BHM}. The toric-code check projectors obey local indistinguishability by~\eqref{diskcomp}. Equality of the local and global reduced supports on inner boxes follows from the same Pauli expansion: a stabilizer supported in a box is a product of checks in a slightly larger box. One may block a fixed number of cells to use the theorem's footprint convention. Multiplying individual perturbation terms by numbers in $[0,1]$ preserves the corresponding uniform smallness bound. A weakly perturbed \emph{base point} permits loops that leave the small ball.
 
 \subsection{The range issue for a general path}
-The preceding general upper bound does not give a uniformly finite-range realization at an arbitrary endpoint. The following relaxation separates the range issue from the support issue.
+The preceding upper bound leaves open the existence of uniformly finite-range realizations at an arbitrary endpoint. The following relaxation separates the range issue from the support issue.
 
 \begin{prop}\label{range}
-At every admissibly connected endpoint, every class is realized if the varying interaction may have range $O(L^\delta)$ for any fixed $0<\delta<1$, with uniformly bounded local interaction moments of every polynomial order. The varying terms can still be strictly supported in $R$.
+At every admissibly connected endpoint, every class is realized if the varying interaction may have range $O(L^\delta)$ for any fixed $0<\delta<1$, with uniformly bounded local interaction moments of every polynomial order. The varying terms can still be strictly supported in $R$. Here a moment of order $m$ means the local bound of Definition~\ref{paths} with the summand weighted by $(1+\operatorname{diam}Z)^m$, including the derivative.
 \end{prop}
 \begin{proof}
 First use $U'_t=V_1U_tV_1^\dagger$ to conjugate $H_1$, where $U_t$ is~\eqref{path}. At $t=1$ the final operator preserves the band projection of $H_1$. Close the path by linearly interpolating the final Hamiltonian back to $H_1$. The endpoints of that interpolation have the same spectrum, the same low projection and a common upper bound on the low block strictly below the common lower bound on its complement. Convexity preserves this gap. The return has constant projection and permits the constant lift after $U'_1$.
@@ -259,15 +261,31 @@ For a local term $h_Z$ the outgoing change has the form
 \[
       \Ad V_1\,(\Ad U_t-\id)\,\Ad V_1^\dagger(h_Z).
 \]
-Expand the first and last conjugations by successive differences of conditional expectations on concentric neighborhoods, using the per-support version of~\eqref{tail}. For the first expansion the shell at radius $r$ has norm bounded by $C_N\|h_Z\|(1+r)^{-N}$, with bounded initial diameter. The middle map vanishes on a shell disjoint from the string. Its derivative adds at most a constant times the number of edges in that shell's support. The second expansion costs a further polynomial in the first radius and decays to any order in the second. Counting centers within the two radii adds only polynomial factors in two dimensions. These estimates give uniform interaction moments at every order, also for the derivative. The first path thus admits the localization bounds used above, by the same filter argument with polynomial Lieb--Robinson bounds of arbitrarily high order. The lift $U'_t$ has the required controls by composition. On the return the change simply decreases linearly. Lift uniqueness after pullback gives the required class for this auxiliary loop.
+Expand the first and last conjugations by successive differences of conditional expectations on concentric neighborhoods, using the per-support version of~\eqref{tail}. For the first expansion the shell at radius $r$ has norm bounded by $C_N\|h_Z\|(1+r)^{-N}$, with bounded initial diameter. The middle map vanishes on a shell disjoint from the string. Its derivative adds at most a constant times the number of edges in that shell's support. The second expansion costs a further polynomial in the first radius and decays to any order in the second. Counting centers within the two radii adds only polynomial factors in two dimensions. These estimates give uniform interaction moments at every order, also for the derivative. On the return the change simply decreases linearly. Write $K$ for this auxiliary loop. Its explicit lift has both locality properties by composition.
 
-Now keep only the changes with both shell radii at most $L^\delta$. The retained terms lie within $O(L^\delta)$ of the chosen interior string and hence inside $R$. Use the same linear return so that the loop closes exactly. Summing the discarded tails costs only a polynomial volume factor. Both the total Hamiltonian error and the total derivative error decay faster than any power of $L$, preserving the gap. If $H,K$ are the two paths, a common filter gives
+Choose $0<\nu<\min\{\delta,1/10\}$ and $\rho=\lceil L^\nu\rceil$. For the outgoing path retain only changes with both shell radii at most $\rho$. Use the corresponding exact linear return and denote this new loop by $K^\rho$. Its varying terms have diameter $O(\rho)$ and lie within $O(\rho)$ of the chosen interior string, hence inside $R$. The summed norm errors of both Hamiltonian and derivative are $O(L^{-\infty})$, meaning smaller than every inverse power. Indeed the discarded tails cost at most a polynomial volume factor. The gap persists for large $L$. Use a common filter below both gaps. Duhamel comparison of real-time conjugations gives
 \[
- \|D_H-D_K\|\le \|F\|_1\|\dot H-\dot K\|
-       +2\|tF(t)\|_1\,\|\dot K\|\,\|H-K\| .
+ \|D_K-D_{K^\rho}\|\le \|F\|_1\|\dot K-\dot K^\rho\|
+       +2\|tF(t)\|_1\|\dot K^\rho\|\|K-K^\rho\| .
 \]
-This follows by Duhamel comparison of the two real-time conjugations. Since $\|\dot K\|=O(L^2)$, the flow endpoints differ by $o(1)$ in norm. The truncation leaves the response unchanged.
+Since $\|\dot K^\rho\|=O(L^2)$, the two spectral flows are uniformly $O(L^{-\infty})$ apart.
+
+We verify locality across each fixed macroscopic margin for the truncated flow. This step matters because a bound exponential in real time times an inverse power of distance cannot simply be integrated against the filter. For interactions $\Phi$ of range $\ell$ and $J=\sup_{u,x}\sum_{Z\ni x}|Z|\|\Phi_u(Z)\|$, the finite-range commutator estimate for contractions on disjoint $X,Y$ is
+\[
+ \|[\tau_t(A_X),B_Y]\|\le
+  2|X|\exp\bigl(2eJ|t|-\operatorname{dist}(X,Y)/\ell\bigr).
+\]
+Indeed the iterated Lieb--Robinson inequality sums chains of intersecting interaction sets from $X$ to $Y$. The norm weights at length $n$ sum to at most $|X|J^n$ by choosing a site at each intersection. Bound the constraint $n\ell\ge\operatorname{dist}(X,Y)$ by $\exp(n-\operatorname{dist}(X,Y)/\ell)$ and sum the time simplices with weights $(2|t|)^n/n!$. The same bound applies in reverse time. Averaging over unitaries outside a neighborhood gives a truncation estimate.
+
+For $K^\rho$, $J=O(1)$ by the interaction moments and $\ell=O(\rho)$. In the filtered generator localize each derivative term to its $\rho^2$-neighborhood. For $|t|\le c\rho$ with sufficiently small fixed $c$ the preceding error is exponentially small in $\rho$ up to volume factors. For larger times use the absolute filter tail. The total generator error is $O(L^{-\infty})$. The localized generator is supported in $N_{O(\rho^2)}(R)$, has range $O(\rho^2)$ and has $J=O(\rho^8)$. Indeed an enlarged support contains $O(\rho^4)$ sites and the initial derivative terms that can reach a given site have summed norm $O(\rho^4)$. Applying the commutator estimate again, now for bounded parameter time, costs at most
+\[
+         O(L^2)\exp(C\rho^8-c'L/\rho^2)=o(1)
+\]
+across any fixed positive macroscopic margin. This uses $10\nu<1$. Duhamel's inequality also controls the whole implementing unitary by the one with localized generator.
+
+Consequently both spectral flows have the two bounds needed in Lemma~\ref{isolate} on fixed margins, uniformly along the paths. Compare the spectral and explicit lifts of $K$ by the lift uniqueness argument of Section~\ref{realizations}, after pullback by $V_1$. The explicit lift gives the prescribed label. Closeness of flows transfers it to $K^\rho$. No assertion of a size-independent interaction range at this general endpoint is needed.
 \end{proof}
+
 \section{An endpoint definition of the local vacuum}\label{endpoint}
 A conjugated projection is convenient in a proof. To compare two responses at a fixed Hamiltonian we would like to avoid choosing the path that prepared the Hamiltonian. This can be done with disk tests alone.
 
@@ -316,7 +334,7 @@ For a fixed finite collection of experiments, use uniformly bounded maps and per
       C\sup_{c,\alpha,\beta}\bigl|
        \langle\beta,(f_L\sqcup1_c)\alpha\rangle\bigr|+o(1)
 \end{equation}
-with normalized tests, uniform on the chosen finite system. For direct sums one permits coherent auxiliary channels. In the toric-code sharp sectors below one can take $C=1$ in the limiting operator norm. A fixed positive threshold for identifying maps need not be transitive. Null sequences give an equivalence relation compatible with bounded composition. For a growing number $m_L$ of contractive steps a sufficient additional condition is $m_L\epsilon_L\to0$.
+with normalized tests, uniform on the chosen finite system. For direct sums one permits coherent auxiliary channels. For fixed sharp toric-code sectors Appendix~\ref{ports} gives $C=1$ in the limiting operator norm. This assertion refers to the limiting maps and their source spaces. It supplies no prescribed decay rate for arbitrary microscopic representatives, or uniform estimate for a growing list of channels. A fixed positive threshold for identifying maps need not be transitive. Null sequences give an equivalence relation compatible with bounded composition. For a growing number $m_L$ of contractive steps a sufficient additional condition is $m_L\epsilon_L\to0$.
 
 \section{Two extensions and a distinction}\label{extensions}
 
@@ -326,7 +344,7 @@ $X_g|a\rangle=|g+a\rangle$ and $Z_\chi|a\rangle=\chi(a)|a\rangle$.
 Take the vertex averages of the signed $X_g$ products and plaquette averages of the oriented $Z_\chi$ products as commuting vacuum projections. Put $A_D=D\oplus\widehat D$.
 
 \begin{cor}\label{finiteabelian}
-The supported projective responses at this fixed point, with convergent crossing tests, form $H_1(R;A_D)$. In the weak regime of Theorem~\ref{weakthm} they have uniformly finite-range realizations at the perturbed base point as well.
+The supported projective responses at this fixed point, with convergent crossing tests, form $H_1(R;A_D)$. Under the switching and gap hypothesis of Theorem~\ref{weakthm}, now for the $|D|^2$-dimensional torus band, they have uniformly finite-range realizations at the perturbed base point as well.
 \end{cor}
 \begin{proof}
 The edge Weyl operators are a trace-orthogonal basis. Compression fixes the boundaries of the two kinds of chains, now with coefficients in $\widehat D$ and $D$. Cycles modulo check products give the two corresponding first homology groups, and the same disk filling proof applies. Use directed test arcs with both kinds of generators. The crossing characters separate by the perfect pairing
@@ -358,13 +376,15 @@ For simple probes in all holes, start with the separate pair cups and act on the
 \end{proof}
 In one hole the count is four for the toric code, two for Ising and one for Fibonacci. The proposition makes no claim that every categorical unitary lifts to a Hamiltonian loop in these models.
 
-\subsection{Allowing the entire torus to vary}
+\subsection{Allowing the entire torus to vary}\label{global}
 The boundary assumption is essential to the relative-arc proof. For comparison, in a stabilized toric code add one identical product-state qubit to each edge. Apply Hadamards on the physical layer, then permute its edges by
 \[
             h_{ij}\longmapsto v_{i+1,j},\qquad
             v_{ij}\longmapsto h_{i,j+1},
 \]
-where $h_{ij},v_{ij}$ start at $(i,j)$ and point right and up. Stars become plaquettes and plaquettes become translated stars. Implement this permutation $\pi$ by swapping the physical qubit at $k$ with the auxiliary qubit at $\pi(k)$, then swapping the layers sitewise. These two disjoint-gate layers implement $\pi$ and $\pi^{-1}$ on the respective layers. The auxiliary Hamiltonian is unchanged. Continuously conjugating by the gates produces an isospectral global loop with an explicit lift exchanging the two string types. This example concerns a relabeling of charges, studied more generally in~\cite{AWH,OAT,LS}. A supported loop as in Theorem~\ref{resp} fixes a distant disk pointwise in the limit. A global permutation is a different observable.
+where $h_{ij},v_{ij}$ start at $(i,j)$ and point right and up. Stars become plaquettes and plaquettes become translated stars. Implement this permutation $\pi$ by swapping the physical qubit at $k$ with the auxiliary qubit at $\pi(k)$, then swapping the layers sitewise. These two disjoint-gate layers implement $\pi$ and $\pi^{-1}$ on the respective layers. The auxiliary Hamiltonian is unchanged. Continuously conjugating by the gates produces an isospectral global loop with an explicit lift exchanging the two string types. This example concerns a relabeling of charges, studied more generally in~\cite{AWH,OAT,LS}. A supported loop as in Theorem~\ref{resp} fixes a distant disk pointwise in the limit.
+
+This also gives a calibration example. The local estimates apply unchanged with the extra on-site vacuum checks, since each auxiliary factor compresses to its vacuum matrix element. Let $U_s$ denote the circuit lift of the global loop and $V_s$ its spectral flow. The unitaries $D_s=U_s^\dagger V_s$ preserve the initial band and obey~\eqref{tail} in both directions. For any interior annular Wilson string $W$, the path $D_s^\dagger W D_s$ preserves that band, stays concentrated in the annulus and satisfies both conjugation bounds. Lemma~\ref{isolate} keeps its label constant. Apply this to $W=U_1^\dagger W_eU_1$, a magnetic representative. The supported electric loop can be computed with its explicit string lift even after calibration, by applying lift uniqueness to the two conjugated lifts. Calibration by $V_1$ thus reads its response as magnetic. Using the constant calibration at even sizes and the global loop at odd sizes can even destroy convergence. This is compatible with Proposition~\ref{intrinsic}, which compares two actions in the same calibration.
 
 \appendix
 \section{Finite point processes in the endpoint vacuum}\label{ports}
@@ -396,6 +416,27 @@ A conjugated representative has a compactly supported representative in $U$ by~\
 \]
 commutes strictly on classes, since both paths are restrictions of the same operator. Products and vacuum contractions obey the same comparison. Conjugation preserves simple corners. Choosing representatives of projection images replaces strict equality by a natural unitary comparison. There is no assumption of an isolated excited band.
 \end{proof}
+
+\subsection{Removing an unused collar}
+The definition of a raw map includes a condition on its domain of validity. Compact operator support alone would not ensure that an equality has a witness in a smaller region, as required in Paper~I.
+
+\begin{lemma}[Collar restriction]\label{rawcollar}
+At $H_0$ let $W\Subset U$ be obtained by trimming small boundary collars of a regular region, with $P\subset W$. For any bounded operator sequence $O$ supported in a fixed compact subset of $W$,
+\begin{equation}\label{cores}
+   \|O|_{\K_{\omega_0}(W;P)}\| =
+   \|O|_{\K_{\omega_0}(U;P)}\|.
+\end{equation}
+The ranges here lie in the whole Hilbert ultraproduct. A raw map on $U$ supported in $W$ with all its ports in $W$ is a raw map on $W$ with the same representative.
+\end{lemma}
+\begin{proof}
+The source on the right is contained in the one on the left. For the reverse inequality choose a closed core $F\Subset W$ by further collar trimming, still containing $P$ and the support of $O$ with room. Given a unit input on the left, project its representatives onto the checks in $F$ away from shrinking neighborhoods of $P$. The change vanishes along $\mathfrak u$ by~\eqref{clean} and a diagonal choice of radii, as detailed in Lemma~\ref{cloud} below. Normalize on the set of sizes where this is possible.
+
+Decompose this projected vector by all check signs centered outside $F$. The sector projections commute with $O$ by the margin. At each size some normalized sector component has output norm at least that of the projected vector, by orthogonality. In each component of the complement of $F$ choose a vertex and a plaquette outside $\overline U$. Such sites exist because only collars were trimmed. Move each negative check outside $F$ to the corresponding site by primal or dual strings. They can avoid the support of $O$ by a fixed margin. Indeed paths can run in the complement of a slightly smaller core, which has the same complementary components, and can be taken on the fine lattices. Only the ends change check signs. The product of these Pauli strings commutes with $O$, preserves the prescribed checks in $F$ and leaves no violations in $U\setminus F$. The new sequence is in the right-hand source with at least the original limiting output norm. This proves~\eqref{cores}.
+
+For a raw map $t:P\to P'$ apply~\eqref{cores} to $(1-Q_D)t$ for each compact $D\Subset W\setminus P'$. Its right-hand norm is zero. This proves the target condition on $W$, and the adjoint follows in the same way. On an enlarged input with spectators, use this argument on a compact neighborhood in $W$ containing the support and both port sets. Away from that neighborhood the checks commute with $t$ and the old input is already clean off the spectators. A finite cover of any tested compact set gives~\eqref{raw}.
+\end{proof}
+
+A finite collection of representatives, compositions and asserted equalities can therefore be restricted to a common core. Apply~\eqref{cores} to the differences. This works entrywise for sums and for projection relations. A simple disk projection stays simple on a smaller disk carrying its data, since its smaller corner injects into the old one and contains the projection. Thus the finite point sector has the finite witnesses required in Paper~I. Transport gives the same conclusion at the other endpoints.
 
 \subsection{All maps between sharp endpoints}
 At the fixed point, for each port choose the closest vertex and plaquette and prescribe the signs corresponding to $a_p\in A$. In a small disk around each port impose these signs and all the remaining checks there with sign $+1$. The product $p_a$ is a projection satisfying~\eqref{raw}. Its class is independent of the radius, by~\eqref{clean} on the compact ring between two choices. Its image is written $[a]$. A zero port can be removed using the projection and its inclusion. Any finite assignment is physically possible by balancing the two total parities outside the window.
@@ -460,7 +501,7 @@ At every admissibly connected endpoint the finite point system on planar regions
 \begin{proof}
 Lemma~\ref{sharp} on a disk gives full faithfulness of enlargement and unitary relocation of a total charge. Lemma~\ref{cloud} exhausts the simple objects, and decomposition into these labels on the finite sector is immediate from the sharp disk calculation. The vacuum is simple and the operator representation gives positivity. Formula~\eqref{fourier} proves separation and the winding test. For sums, fixed component totals give matrix blocks, each tested with coherent combinations of the corresponding preparations. This also proves the norm version~\eqref{tomography} on the limiting finite channels by taking unit vectors for the largest matrix block. Corners are obtained by insertion and projection.
 
-Electric strings use only $Z$ and magnetic strings only $X$. Re-pairing the paths of an exchange of identical pure charges leaves contractible strings with no opposite flux, giving self-exchange $+1$ for each type. One transverse crossing contributes $-1$. Thus the self-exchange is $q(a,b)=(-1)^{ab}$, independent of the limit choice. The disk category is the corresponding pointed braided category~\cite{DGNO}. Every map in~\eqref{fourier} comes from a compact set of strings. Relations, including their signs, are witnessed by finitely many compact fillings. This verifies finite support for regular regions, and we take filtered extension for arbitrary planar open sets. Paper~I now identifies the regional system with the same diagram theory for every $\mathfrak u$. Apply Proposition~\ref{transportapp} at other endpoints.
+Electric strings use only $Z$ and magnetic strings only $X$. Re-pairing the paths of an exchange of identical pure charges leaves contractible strings with no opposite flux, giving self-exchange $+1$ for each type. One transverse crossing contributes $-1$. Thus the self-exchange is $q(a,b)=(-1)^{ab}$, independent of the limit choice. The disk category is the corresponding pointed braided category~\cite{DGNO}. Every map in~\eqref{fourier} comes from a compact set of strings. Lemma~\ref{rawcollar} gives finite witnesses on regular regions even before restricting to these channels. Take filtered extension for arbitrary planar open sets. Paper~I now identifies the regional system with the same diagram theory for every $\mathfrak u$. Apply Proposition~\ref{transportapp} at other endpoints.
 \end{proof}
 This conclusion concerns equivalence classes of systems. A particular oscillating sequence of scalars may still have different ultralimits. On sharp channels ordinary convergence of all the Fourier readings suffices for ordinary convergence of the coordinates.
 \section{Failure of a strict support rule under a weak field}\label{strict}
@@ -513,11 +554,13 @@ Each surviving Pauli term has even horizontal $X$ parity and even vertical $Z$ p
 For a strict rule, take the blank space on a disk to be the range of its vacuum reduced density matrix tensored with the outside Hilbert space. Allow disk matrices that, together with their adjoints, preserve these spaces on the disk and on all larger permitted disks in the strip, and quotient by their action on the blank. At $g=0$ use a larger disk with room around the support. Its blank satisfies all inner checks. Disk compression and preservation force scalar action there and in particular on all ground vectors. By the definition of reduced support this gives the same scalar on the smaller blank. For $g>0$ each disk blank is the whole space by Proposition~\ref{rankfail}. Its endomorphisms are the entire disk matrix algebra. Enlarging a disk then introduces new matrices, violating full faithfulness. This example tests an exact-zero criterion. It is consistent with~\eqref{tv}, which supplies no size-independent lower bound on the smallest positive eigenvalue.
 \begin{thebibliography}{99}
 \bibitem{AWH} D.~Aasen, Z.~Wang and M.~B.~Hastings, \emph{Adiabatic paths of Hamiltonians, symmetries of topological order, and automorphism codes}, \arx{2203.11137}.
+\bibitem{BBDF} S.~Bachmann, A.~Bols, W.~De Roeck and M.~Fraas, \emph{Rational indices for quantum ground state sectors}, \arx{2001.06458}.
 \bibitem{BMNS} S.~Bachmann, S.~Michalakis, B.~Nachtergaele and R.~Sims, \emph{Automorphic equivalence within gapped phases of quantum lattice systems}, \arx{1102.0842}.
 \bibitem{Bever} M.~E.~Beverland, O.~Buerschaper, R.~Koenig, F.~Pastawski, J.~Preskill and S.~Sijher, \emph{Protected gates for topological quantum field theories}, \arx{1409.3898}.
 \bibitem{BHM} S.~Bravyi, M.~B.~Hastings and S.~Michalakis, \emph{Topological quantum order: stability under local perturbations}, \arx{1001.0344}.
 \bibitem{CNN} M.~Cha, P.~Naaijkens and B.~Nachtergaele, \emph{On the stability of charges in infinite quantum spin systems}, \arx{1804.03203}.
 \bibitem{DGNO} V.~Drinfeld, S.~Gelaki, D.~Nikshych and V.~Ostrik, \emph{On braided fusion categories I}, \arx{0906.0620}.
+\bibitem{EH} K.~Ehara and J.~Haruna, \emph{Fundamental limits on locality-preserving logical gates of quantum codes}, \arx{2612.46273}.
 \bibitem{Haah} J.~Haah, \emph{An invariant of topologically ordered states under local unitary transformations}, \arx{1407.2926}.
 \bibitem{KN} K.~Kato and P.~Naaijkens, \emph{An entropic invariant for 2D gapped quantum phases}, \arx{1810.02376}.
 \bibitem{Kit} A.~Yu.~Kitaev, \emph{Fault-tolerant quantum computation by anyons}, \arx{quant-ph/9707021}.

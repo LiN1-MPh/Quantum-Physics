@@ -7,7 +7,7 @@
 \paper{I}{Local processes and planar excision}{Local Processes, Braiding, and Planar Excision}
   {Local Processes, Braiding,\\and Planar Excision}
 \begin{synopsis}
-When do measurements in the complement determine every operation in a region? We study complex linear processes with time composition, disjoint placement and reuse under inclusions. Equivalence under enlarging a disk produces transport and braiding. Positivity on vacuum preparations, a finite generation condition and separation by exterior experiments imply rigidity. If the simple winding experiments are independent, every regional operation in the plane has a ribbon graph representative, unique modulo the disk relations. The proof constructs a projector for each filling of a hole and computes the intertwiners of all complementary experiments. Excision follows by comparison with the geometric gluing theorem for skein categories. A separate pointed specialization gives the iterated locality relations of Xue on embedded graphs and a finite test for extending a prescribed table of phases.
+When do operations on disks generate all operations in a planar region? We start with time composition, disjoint placement and the reuse of experiments in larger regions. Local constancy on disks gives coherent transport and braiding. Positivity of vacuum amplitudes, finite generation and separation by exterior tests give rigidity. When the simple winding operations are linearly independent, we prove that the resulting disk theory determines every planar map between finite point preparations. The proof constructs charge projectors around holes and computes the maps intertwining all operations in the complement. This identifies the regional system with a category of ribbon diagrams and gives excision for collared planar gluings.
 \end{synopsis}
 
 \section{The reconstruction problem}
@@ -18,23 +18,23 @@ The gap in this question concerns \emph{generation}. One can transport a particl
 We give a sufficient set of hypotheses for generation. The proof separates two uses of a complementary laboratory. Its static inputs distinguish maps. Its active processes force the distinguished maps to be intertwiners. In a modular disk theory those intertwiners have precisely the size of the space of diagrams one can draw inside the region.
 
 \begin{theorem}[Planar reconstruction]\label{main}
-Let $\PP$ satisfy the operational, finiteness and detection conditions of Section~\ref{axioms}. The disk category $\cC$ has a unitary braided fusion structure. With the additional winding test \textup{M}, it is modular and the canonical evaluation
+Let $\PP$ satisfy the operational, finiteness and detection conditions of Section~\ref{axioms}. The disk category $\cC$ has a unitary braided fusion structure. With the additional winding test \textup{M}, it is modular and evaluation of diagrams
 \[
            J_U^+\colon \Sk_{\cC}^{+}(U)\longrightarrow \PP(U)
 \]
-is an equivalence for every planar open set $U$, compatible with inclusions and disjoint placement. In particular, for a collared planar gluing with seam $C=N\times\R$, the geometric functor
+is an equivalence for every planar open set $U$, compatible with inclusions and disjoint placement. For a collared planar gluing along $C=N\times\R$ as in Section~\ref{glue}, the placement functor
 \begin{equation}\label{excision}
  \PP(M_-)\boxtimes_{\PP(C)}\PP(M_+)\ \longrightarrow\ \PP(M)
 \end{equation}
 is an equivalence. Here the relative product is the additive, idempotent-complete linear balanced product.
 \end{theorem}
 
-The superscript $+$ means that we allow finite sums and split idempotents. Compatibility is through coherent natural isomorphisms. The theorem concerns the sector generated on objects by finite point preparations. Its conclusion about \emph{maps} is not a generation assumption. A closed spacetime partition function, a choice of gravitational response and a fully extended topological field theory would entail further data.
+The superscript $+$ means that we allow finite sums and split idempotents. Compatibility is through coherent natural isomorphisms. The theorem concerns the sector generated on objects by finite point preparations. In particular the hypotheses allow extra regional maps. The conclusion that diagrams exhaust them requires both exterior separation and the winding test in this argument. The collar actions use inverses of inclusions that trim the collar. We prove that those inclusions are equivalences before using any gluing theorem. A closed spacetime partition function, a choice of gravitational response and a fully extended topological field theory would entail further data.
 
 \lead{Relation to other constructions}
 Microscopic prescriptions for extracting anyon data include those of Kawagoe and Levin~\cite{KL}. Shi, Kato and Kim~\cite{SKK} derive fusion rules using entanglement assumptions. Here the input is a system of operations with coherent readouts. We keep the implication from a microscopic ground state to these axioms separate. Paper~II studies what survives quasi-local transport in the toric code~\cite{II}. Paper~III gives several inequivalent regional theories with the same degenerate disk category~\cite{III}.
 
-The passage from locally constant disks to little-disks operations has a general higher-categorical formulation~\cite[Theorem 5.4.5.9]{HA}. We give the construction at the fundamental groupoid level to identify which motions are available. Factorization homology provides a universal extension of disk data~\cite{AF,BBJ}. Our question runs in the other direction. The values $\PP(U)$ already exist before the disk category is determined. We must prove that the extension built from disks reaches them faithfully. We use Cooke's excision theorem~\cite[Theorem 1.22]{Cooke} only after establishing this comparison.
+The passage from locally constant disks to little-disks operations has a general higher-categorical formulation~\cite[Theorem 5.4.5.9]{HA}. We give the construction at the fundamental groupoid level to identify which motions are available. Factorization homology provides a universal extension of disk data~\cite{AF,BBJ}. Our question runs in the other direction. The values $\PP(U)$ already exist before the disk category is determined. We must prove that the extension built from disks reaches them faithfully. For diagram categories the relation to factorization homology is well established~\cite{Cooke,BH}. See also Tham~\cite[Chapters 6 and 8]{Tham} for the surface categories of the extended Crane--Yetter theory. Our reconstruction step compares the independently specified laboratory with the diagram category. Only then do we use the geometric excision theorem~\cite[Theorem 1.22]{Cooke}.
 
 \section{Laboratories and tests}\label{axioms}
 Fix a coordinate open ball $B$ as ambient space, identified with the plane. A disk is a round open subball, with $B$ itself allowed. A regular region is the interior of a finite union of compact smooth planar surfaces with collars and disjoint closures in $B$. Write $W\Subset U$ for compact containment. All inputs and films used in an experiment fit inside the available open set. The time direction is a separate interval.
@@ -47,7 +47,7 @@ A region $U$ has inputs $a,b,\ldots$, including a blank $\one$, and histories $a
  \Hom_U(a,b)=\C\{\text{histories }a\longrightarrow b\text{ in }U\}
                   \big/\bigcap_{\ell\ \mathrm{allowed}}\ker\ell .
 \end{equation}
-The test spans are closed under pre- and post-composition of the tested history, pullback through allowed contexts and conjugated reversal. Equivalently for the quotient, the null spaces are stable under all these operations. The supported history supplies a representative. A class in a larger region can have many supports.
+The test spans are closed under pre- and post-composition of the tested history, pullback through allowed contexts and conjugated reversal. This implies the stability of the null spaces under all these operations, which suffices for the quotient. The supported history supplies a representative. A class in a larger region can have many supports.
 
 \ax{L}{Separated operations}
 For disjoint open sets, either laboratory may operate with the other input as a passive spectator. The two time orders of such steps agree, with the same spectators and within the same union. Thus
@@ -67,7 +67,7 @@ The quotient in~\eqref{quot} is therefore a linear dagger category $\PP(U)$, wit
 Take the filtered union over regular $W\Subset U$ in the following sense. Inputs and maps have representatives in some $W$, and each finite list of equalities holds after passing to a common such region. For isomorphic representatives we include the identifying maps and their inverses. This rules out a separate register attached only to an end of an open set. The poset is filtered by taking a smooth thickening of a finite union of compact sets.
 
 \ax{O}{Point preparations}
-Work in the finite sum and orthogonal projection completion of lists of inputs on disjoint disks. Every regional object is unitarily isomorphic to such a summand. We impose this on the sector being studied. An extended defect that cannot be built as such a summand requires a larger sector. The condition places no restriction on the support of maps between the lists.
+Allow finite dagger biproducts and splittings of self-adjoint projections on sums of disk lists. Every regional object is unitarily isomorphic to such a summand. We impose this on the sector being studied. An extended defect that cannot be built as such a summand requires a larger sector. The condition places no restriction on the support of maps between the lists.
 
 \subsection{Disk and exterior hypotheses}
 \ax{LC}{Local constancy on disks}
@@ -137,7 +137,7 @@ The form is positive semidefinite by F. A null vector is orthogonal to every vec
 
 These functors are jointly faithful. Move $x,y$ into a small disk by LC. A finite exterior list can be collected into one input in its connected complement by a tree of disk moves avoiding the small disk. Inside $B$ this identifies the test with a matrix element of $V_c(f)$ by naturality. Conversely a vector of zero norm pairs to zero with every readout. E and faithfulness on disks prove the assertion. This argument also applies to a summand by inclusion and projection.
 
-On $\End(\bigoplus_i p_i)$ finitely many $V_c$ already separate, by descending dimension. Its faithful image is a finite-dimensional $*$-subalgebra of matrices. Sums and projection corners consequently give a finite semisimple $C^*$-category, including splitting of all idempotents. The tensor product preserves daggers.
+On $\End(\bigoplus_i p_i)$ finitely many $V_c$ already separate, by descending dimension. They then separate on matrices and retracts, since a map between retracts is recovered from its extension by the retraction and section. This gives a faithful dagger realization with finite-dimensional endomorphism algebras closed under adjoints. In each such algebra an idempotent has a range projection by finite-dimensional functional calculus. By O the projections split. Decomposing the finite generator into minimal projections now gives a finite semisimple $C^*$-category. The tensor product preserves daggers.
 
 For each nonzero simple $x$, apply E to $1_x$. We obtain $c$ with $\Hom(\one,x\otimes c)\ne0$. Simplicity of the unit and positivity make the unit a retract of $x\otimes c$. By braiding it is also a retract in the reverse order. For $L=\max_{i\in\Irr\cC}\mathrm{length}(x\otimes i)$,
 \[
@@ -157,9 +157,13 @@ Let $\Sk_{\cC}(U)$ denote the linear category of finite labeled framed points an
 There are linear dagger functors $J_U:\Sk_{\cC}(U)\to\PP(U)$ compatible with disjoint placement and inclusion. They are equivalences on disks. On disk lists they evaluate the actual motion of Lemma~\ref{motion}.
 \end{lemma}
 \begin{proof}
-In a small disk, identify its port lists with standard products by paths. Evaluate the corresponding ribbon diagram in $B$ and lift by full faithfulness. A changed path inserts the same braid and its inverse in the coordinate comparison. An enlargement of a carrier preserves the lift by uniqueness. On disjoint subdisks the substitution map~\eqref{subst} identifies separate evaluations with the one in a larger disk. A single coupon presents every disk morphism, and the defining disk relations identify precisely those with equal evaluation.
+Represent each endpoint by a sufficiently small round port, using the dual for a reversed strand. For two radii at the same site,~\eqref{transport} in a common carrier identifies the representatives. The identifications are transitive and commute with enlargement by the same equation. Thus choosing port sizes separately on each region introduces only coherent natural comparisons.
 
-For a general movie, separate critical heights and subdivide the regular intervals into disjoint short tracks. Evaluate local births, deaths, crossings, changes of frame and coupons in disks, and use~\eqref{transport} on the tracks. Subdivision gives identical maps. An isotopy can be fragmented into changes in coordinate balls, together with interchanges of independent critical heights. To see the local step, take a finite cover of the compact moving graph by product charts and subdivide the isotopy into small times. Split its local ambient vector field with a partition of unity, successively correcting by the previous flows so the residual motion is supported in the remaining charts. Charts may be chosen inside a disk times a short interval. Inside such a chart the unchanged strands are fixed boundary data and disk evaluation gives the local ribbon identity. Exchanges in disjoint charts use L. Equivalently one may use the local moves of ribbon graphical calculus~\cite{JS,RT}. Relations in a ball reduce to a small coordinate ball by shrinking its interior, moving the boundary attachments along the collar and then undoing that motion. This proves independence of the movie. Reflection gives the dagger by unitary ribbon evaluation. The construction uses the same local charts after inclusion, and disjoint movies combine by L.
+In a disk, identify the two port lists with standard products by paths. Evaluate the resulting ribbon diagram in $\cC$ and lift by full faithfulness. Changing a path acts by the corresponding braid on the standard product and by the inverse change on the coordinate identification. These cancel by Lemma~\ref{motion} and ribbon calculus~\cite{JS,RT}. Enlargement of a carrier preserves the lift by uniqueness. On disjoint subdisks the substitution map~\eqref{subst} identifies separate evaluations with the one in a larger disk. A single coupon presents every disk morphism, and the defining disk relations identify precisely those with equal evaluation.
+
+For clarity we detail the locality argument for movies, as in the decomposition argument of Brown and Ha\"ioun~\cite[Lemma 3.9]{BH}. Put the ribbon graph in generic position for height, treating a coupon as a small neighborhood of a vertex. Choose regular slicing heights so that in each slab the tangle lies over a disjoint union of round disks compactly contained in $U$. Such slabs exist by taking small neighborhoods of the finite level sets, including the isolated critical points, and using compactness. Empty levels are allowed. Evaluate each slab by its disk maps and L, then compose. Refining a slab leaves its value unchanged by disk functoriality. Two choices admit a common refinement by taking regular slices sufficiently close and using disks inside the intersections around each level set.
+
+For an isotopy use a generic one-parameter family of heights on the finite graph, allowing isolated degenerate critical points at birth or death. The level sets stay finite. Near any parameter the same regular slices and carrier disks work by openness. At each intervening slice the ports trace short paths in the intersection of the adjacent carriers. The two slab evaluations intertwine the corresponding boundary transports by disk isotopy, including the frame comparison. In the composite the transports at internal cuts cancel. A finite subdivision of the parameter interval proves invariance. A linear relation supported in a ball may now be confined by ambient isotopy to a small ball over a disk, moving the common boundary attachments together. With room at its boundary this is a single local disk relation. This argument uses only locality of the diagram presentation. Reflection gives the dagger. The same choices work after inclusion, and disjoint movies combine by L.
 \end{proof}
 
 Write $I=\Irr\cC$, $d_i$ for the positive dimensions and $\widetilde S_{ij}$ for the trace of the positive double braiding. Choose the convention in which a zero-twist loop $i$ around a static simple $j$ evaluates to
@@ -210,34 +214,51 @@ For a prescribed $F:a\otimes x\to b\otimes x$, create $R_x$, use the first leg i
 \end{equation}
 Expanding~\eqref{project} gives the two conjugate equations. In particular the normalization is one power of $d_x$ per hole.
 
-For several holes take disjoint thin access strips from the base disk to the collars, with their base ends ordered as the inputs of $F$. Create one pair in each collar and lead its first leg to the coupon in the base disk, returning the corresponding output along the same strip. Put the projector in each collar. One may isotope the disk calculation by bringing the filled collars to the base along the strips as disjoint packets. The two maps collecting and uncollecting the ports are the fixed coordinate identifications of~\eqref{fill}. With these identifications, applying the two conjugate equations on each strip gives $(\prod_j d_{x_j})^{-1}F$ in the desired block and zero elsewhere. Equivalently, contract the disjoint strips one at a time, keeping all other ports as spectators. Multiply by $\prod_j d_{x_j}$ to obtain the prescribed entry. This proves surjectivity and hence injectivity by the upper bound. Static strands respect stacking and reflection.
+For several holes, order the ports immediately after the creations as
+$a\otimes\bigotimes_j(x_j\otimes D_j)$, where $D_j=x_j^\vee\otimes y_j$. Use the braid $\gamma$ which takes the $x_j$ legs to the base disk in order, crossing the earlier packets $D_i$ as whole packets. The moving leg can pass around the two sites of each such packet while the static filling stays fixed. Use the inverse braid to return the outputs. Between the braids insert $F$ on the collected legs and the local vacuum projector on each $D_j$. This is an allowed diagram with no strand entering a hole.
+
+If any $y_j\ne x_j$ the result vanishes. Otherwise expand all the projectors as in~\eqref{project}. By naturality of the braiding, each $\overline R_{x_i}^\dagger:D_i\to\one$ slides backwards through $\gamma$, and each $\overline R_{x_i}$ slides forwards through the inverse braid. The remaining crossings are with the unit. Now~\eqref{snake} applies on each leg, giving $(\prod_j d_{x_j})^{-1}F$. This fixes the possible braid ambiguity with several holes. Multiplying by $\prod_jd_{x_j}$ gives the requested entry. The upper bound and surjectivity prove the isomorphism. Static strands respect stacking and reflection.
+
 \end{proof}
 
 \figp[.96]{filling}{A single filled hole. The static label $y$ stays in the complement. The leg marked $x^*$ carries $x^\vee$. The loop around the hole and the nearby auxiliary leg implements the projection in~\eqref{project}. In the surviving channel the two contractions of~\eqref{snake} transmit the prescribed coupon.}
 
 \subsection{One block for each boundary labeling}
-For a regular $W$, label each boundary circle on the $W$ side by $\lambda_e\in I$. Choose paired conventions so that the other side is labeled by $\lambda_e^\vee$. On each connected component cap the boundary circles by labeled disks. Let $A_\lambda(a)$ be the tensor product of its vacuum spaces, computed in the disk theory. In a component the space is of the form
+For a regular $W$, form the incidence graph of its components and the components of $O_W$. Its edges are the boundary circles. It is a tree, since each successive disjoint Jordan curve in the plane separates one component into two. Root it at the unbounded complementary component. Assign a simple $s_e$ to each edge. At a vertex $v$ let $s_v$ denote the label of the edge to its parent, with $s_v=\one$ for the root. Fix local orders for the child edges and paths for collecting the point inputs into a base disk in each component. With $a_v$ the product of those inputs, put
 \[
-           \Hom_{\cC}\bigl(\one,a\otimes\lambda_1\otimes
-              \cdots\otimes\lambda_s\bigr)
+  Y_v(a)=a_v\otimes\bigotimes_{w\text{ child of }v}s_w,\qquad
+  A_\lambda(a)=\bigotimes_{v\subset W}\Hom_{\cC}(s_v,Y_v(a)).
 \]
-in a fixed spherical reading order. Here $a$ stands for the product of the inputs on that component. Use duals wherever required by the boundary convention. Ribbon sphericality lets us choose the outside cap freely. Splitting the total output of $a\otimes X$ into simple channels in~\eqref{fill} gives
+Here $\lambda=(s_e)_e$. In the convention with all labels incoming the parent cap thus carries $s_v^\vee$. The outermost ambient label is always the vacuum.
+
+For one connected component,~\eqref{fill} gives all maps between the objects $Y_v(a)$ and $Y_v(b)$, independently for each set of child labels. Splitting the input and output into simple channels gives the matrix of maps on each multiplicity space, independently for every $s_v$. For disjoint components graphs and disk relations split over components. Tensoring these calculations yields
 \begin{equation}\label{blocks}
  \Hom_{\Sk_{\cC}(W)}(a,b)
     \simeq\bigoplus_{\lambda\in I^{\pi_0(\partial W)}}
             \Hom_{\C}\bigl(A_\lambda(a),A_\lambda(b)\bigr).
 \end{equation}
-For disjoint components this follows by tensoring the diagram spaces. Graphs and disk relations split over components. We have used this observation only on the diagram side.
+Only the diagram category has been used here.
 
 \section{The complementary laboratory}\label{complement}
-Regard the ambient plane as the sphere with the point at infinity omitted. The closures of $W$ and its complementary regions form a bipartite incidence graph. Its edges are the boundary circles. The graph is a tree, since each successive disjoint circle on a sphere separates one component into two. Write $B_\lambda(c)$ for the complementary analog of $A_\lambda$ with the dual boundary labels. Then there are unitary coordinates
+Define $B_\lambda(c)$ by the corresponding product over exterior vertices, using the exterior inputs $c$. The root is treated in an arbitrarily large disk containing all the other components and every listed point. In particular its output label is fixed to $\one$.
+
+\begin{lemma}[Tree resolution in a disk]\label{tree}
+There are unitary coordinates
 \begin{equation}\label{cutvac}
  H_a(c):=\Hom_{\cC}(\one,a\sqcup c)
      \simeq \bigoplus_\lambda A_\lambda(a)\otimes B_\lambda(c).
 \end{equation}
-This is an identity of disk fusion spaces. For one edge, resolve the product on one side into simples and use rigidity to move the dual to the other side. With orthonormal fusion bases the connecting coevaluation is divided by $\sqrt{d_{\lambda_e}}$. Removing leaves successively gives~\eqref{cutvac}. In particular it uses no gluing postulate for $\PP$. Inserting a diagram on either side acts by its capped maps on that factor. To check this, leave the internal simple lines fixed in the preceding resolution, and apply the disk composition law to the remaining coupons. Naturality moves the resolution past the diagram. Normalizations at a common input and output seam cancel.
+A diagram in a component acts on the multiplicity space of that vertex by its filled matrix and on the other factors by the identity. Exterior diagrams from $c$ to $c'$ span the full direct sum of matrices between $B_\lambda(c)$ and $B_\lambda(c')$ on the displayed blocks.
+\end{lemma}
+\begin{proof}
+A subtree lies in a disk obtained by filling the holes of its outermost component. Choose the paths ordering the sites in the ambient disk recursively, keeping each child disk together as a packet. In these coordinates the inverse of~\eqref{cutvac} is composition of the coupons $u_v:s_v\to Y_v$ down the tree. Explicitly at $v$ it is
+\[
+                   (1_{a_v}\otimes\textstyle\bigotimes_w U_w)u_v ,
+\]
+where $U_w$ is the already composed arrow for the child subtree, with the analogous formula for $c$. Choose orthonormal isometries $u_v$ in each simple multiplicity space. At a leaf they resolve the identity by $\sum u_vu_v^\dagger=1$. Substituting these identities inductively shows that the resulting composites are an orthonormal basis when the parent label at the root is $\one$. This is solely a decomposition of a tensor product in $\cC$.
 
-For the unbounded complement one cap contains infinity as an ordinary unmarked point of the sphere. Every needed diagram on the compactified complementary component can be represented away from that point. A generic small change of its projected finite graph avoids a specified interior point, with endpoints fixed. Thus diagrams in the actual complement still span all the maps in~\eqref{blocks} on that side. Injectivity for the punctured complementary diagram space is unnecessary.
+For a diagram in $v$, slide the coupons $U_w$ past the part of its tangle outside the child disks. More explicitly the filled action is natural in each child object. This follows by composing in disjoint subdisks, or from naturality of every crossing with the entire child packet. Its action on the basis therefore reduces to postcomposition with the filled matrix on $u_v$. Expanding in the new basis leaves every other factor untouched. The filling lemma now gives independent matrices at each exterior vertex. At the root apply it to a large disk with the child disks removed and retain just the output block $\one$. Every diagram needed for this surjection fits into such a disk. Every finite exterior diagram can also be so enclosed. This proves the assertion without assigning a state space to a cut surface by a sewing rule.
+\end{proof}
 
 \begin{lemma}[Intertwining families]\label{intertwine}
 Fix any collection $\mathcal E$ of exterior lists and allow \emph{all} complementary diagrams between them. Families $T_c:H_a(c)\to H_b(c)$ satisfying
@@ -259,10 +280,10 @@ The map from interior diagrams to these families forgets just the omitted blocks
 For $c=c'$ insert the projector onto each nonzero exterior block and then its matrix units, available by~\eqref{blocks}. This makes $T_c$ block diagonal of the form $T_{\lambda,c}\otimes1$. For any two nonzero exterior factors with the same label, insert a nonzero rank-one map between them, extended by zero on the other blocks. The square forces $T_{\lambda,c}=T_{\lambda,c'}$. Conversely every such family commutes with the exterior maps. Formula~\eqref{blocks} realizes it on the inside, using zero for untested blocks.
 \end{proof}
 
-Every $\lambda$ is visible for the full exterior laboratory. Put a spectator paired with each complementary cap label immediately next to its circle. The product of the corresponding normalized cups is a nonzero vector in $B_\lambda(c)$. Thus at most $|I|^{|\pi_0(\partial W)|}$ lists suffice. With sums one may use a single list of regular sums $\bigoplus_{i\in I}i$, one per circle, retaining its full algebra of exterior diagrams.
+Every $\lambda$ is visible for the full exterior laboratory. For each boundary circle put a spectator of the dual of the complementary cap label on the complementary side. On an exterior component, pair the inputs from child circles with their dual spectators and use the spectator carrying the outgoing label as the remaining through strand. This gives a nonzero vector in $B_\lambda(c)$. Thus at most $|I|^{|\pi_0(\partial W)|}$ lists suffice. With sums one may use a single list of regular sums $\bigoplus_{i\in I}i$, one per circle, retaining its full algebra of exterior diagrams.
 
 \begin{proof}[Proof of Theorem~\ref{main} up to excision]
-Apply $J$ to exterior diagrams. For every $f\in\Hom_W(a,b)$ the family $T_c=(f\sqcup1_c)_*$ on vacuum spaces satisfies the square of Lemma~\ref{intertwine} by L. With all exterior lists the two displayed block formulas give a unique diagram class $\Pi_W(f)$ with those readings. In particular
+Apply $J$ to exterior diagrams. For every $f\in\Hom_W(a,b)$ the family $T_c=(f\sqcup1_c)_*$ on vacuum spaces satisfies the square of Lemma~\ref{intertwine} by L. With all exterior lists Lemmas~\ref{filling} and~\ref{intertwine} give a unique diagram class $\Pi_W(f)$ with those readings. In particular
 \[
  \Pi_WJ_W=\id,\qquad
  f-J_W\Pi_W(f)\ \text{has zero readings in~\eqref{reading}} .
@@ -287,8 +308,33 @@ For $W\subset V$ and lists carried by $W$, write $\mathcal N_W$ for the intertwi
 \end{equation}
 The left square uses the same movie on a larger stage. The right square is equality on each common vacuum matrix element by R1. The exterior diagrams for $V$ are among those for $W$, so restriction really lands among intertwiners. Thus the inverse $\Pi$ also commutes with reuse. A change of disk representatives or the choice of a matrix block basis gives a natural isomorphism of the displayed coordinates. The individual block decompositions need not have identical index sets. In particular a hole can be filled during reuse.
 
-\begin{proof}[Proof of the excision assertion]
-Use collared embeddings as in~\cite[Theorem 1.22]{Cooke}, taking interiors or equivalently pushing the finitely many ports off the boundary. The collar has a stacking product, and the two pieces have its right and left actions by pushing into subcollars. In disk coordinates they move points with the collar, transporting coupons in the same chart. On arbitrary maps use the proved equivalence $J$ to extend this prescription. It agrees with literal reuse for inclusions by~\eqref{natural}. Collar compression choices are related by their isotopies. Their composition comparisons follow by stacking movies. These constructions define the two vertical comparisons and the placement map in the square below.
+\subsection{The placement functor from inclusions}
+Use an ordinary collar gluing as in~\cite[Theorem 1.22]{Cooke}. After taking interiors write the overlap as $C=N\times(0,1)$, with the negative piece entering on the left and the positive piece on the right. The collars extend slightly past the endpoints in $M$ and have no additional accumulation in the pieces. This is equivalent to the real-line convention. For $0<s<t<1$ write $C(s,t)=N\times(s,t)$. Write $M_-(s)$ for the negative piece trimmed to collar coordinates below $s$, and $M_+(t)$ for the positive piece trimmed to coordinates above $t$. Outside the overlap the respective pieces are unchanged. The seam may have several components.
+
+\begin{lemma}[Trimming and balancing]\label{trimming}
+The inclusion functors from a trimmed piece to its piece, and from $C(s,t)$ to $C$, are equivalences. These equivalences, together with R1, give a collar product, two module actions and a balanced placement
+\[
+ b:\PP(M_-)\times\PP(M_+)\longrightarrow\PP(M).
+\]
+Their construction requires no assertion about the relative product.
+\end{lemma}
+\begin{proof}
+For diagrams a trim inclusion is an equivalence. Compress in the normal coordinate, extending by the identity off a slightly larger collar. Both composites with the inclusion are isotopic to the respective identities through embeddings. The movies of the ports give natural isomorphisms, with the ribbon framings carried along. By the inclusion square~\eqref{natural} and the already proved regional equivalences, each trim inclusion on $\PP$ is an equivalence as well. This is the only use of reconstruction in obtaining the trim inverses.
+
+Choose a quasi-inverse $r_D$ to each trim inclusion $i_D$ with unitary counit $i_Dr_D\to1$. Define
+\begin{equation}\label{bal}
+          b_{s,t}(x,y)=r_{M_-(s)}x\ \sqcup\ r_{M_+(t)}y
+                               \quad\text{in }\PP(M).
+\end{equation}
+Use the same rule with two ordered subintervals for multiplication in $\PP(C)$, and with one trimmed piece and one subinterval for each action. These formulas apply to maps as well as objects. For $D'\subset D$ with a common original region, the comparison between the two restrictions inside $D$ is the unique lift by $i_D$ of the ratio of their counits. For a chain of trims these ratios telescope. Thus refinements of any ordered collection of slots have transitive comparisons in the output region.
+
+For any finite number of factors, two nearby ordered choices with strict gaps admit a common ordered enlargement, still with gaps. Compare there by the preceding lifts. Different enlargements give the same comparison by first restricting each slot to a common smaller neighborhood of that pair of choices, or by using the smallest interval containing both. Subdivide a path of choices into such steps. A homotopy square admits a subdivision with a common enlargement on each cell. The boundary comparisons of every cell agree by transitivity and R1. The space of strictly ordered slot endpoints is convex, so the resulting comparison depends only on the two ends.
+
+For an iterated product, move the inner choices into the final slot of their group. There their union is already in the image of the relevant trim inclusion. The counit and full faithfulness identify taking its inverse with keeping that union. This identifies each parenthesization with the same simultaneous ordered placement. In particular $b(x\cdot z,y)$ and $b(x,z\cdot y)$ are compared using the ordered positions $x,z,y$. All associativity and balancing diagrams commute by the preceding independence for a finite list, and the empty placement supplies the units. The same lift of counit ratios compares different choices of inverses.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The lower functor in the square below is induced by~\eqref{bal} and its balancing. Use the same ordered trims in the diagram categories. There the normal-coordinate compressions are quasi-inverses to the trim inclusions. Their counits are the isotopy comparisons. They implement the collared placement and the balancing of~\cite[Definitions 1.15--1.20 and Theorem 1.22]{Cooke}, choosing the thickened embeddings in the given product coordinates. The comparison with a different normal compression uses the contractible choices above. Pushing a finite diagram off a boundary collar identifies the interior and boundary conventions.
 \[
 \begin{tikzcd}[row sep=19pt,column sep=35pt]
  \Sk_{\cC}^{+}(M_-)\boxtimes_{\Sk_{\cC}^{+}(C)}
@@ -298,9 +344,9 @@ Use collared embeddings as in~\cite[Theorem 1.22]{Cooke}, taking interiors or eq
    &\PP(M).
 \end{tikzcd}
 \]
-The balancing is the motion that transfers a collar list from one side to the other. The square commutes by a natural isomorphism, since on pairs of diagrams it identifies the same pushed-in union, including this motion. Here $J_\pm$ denote the completed comparisons on the two pieces.
+Here $J_\pm$ denote the completed comparisons on the two pieces. The inclusion comparisons for $J$ induce comparisons with the chosen trim inverses by the counits and full faithfulness. By uniqueness they commute with the ratios used in Lemma~\ref{trimming}. This proves that $J$ respects the collar product and module actions. On pairs of diagrams both composites give the same ordered union up to these natural isomorphisms. Their compatibility on three slots proves that the square commutes as a square of balanced functors.
 
-The upper functor before completion is Cooke's geometric equivalence. Passing to sums and retracts preserves the required universal property. Indeed, a balanced bilinear functor to an additive idempotent-complete linear category extends on sums by matrices and on an idempotent pair by the image of the induced idempotent. Naturality of the balancing restricts its isomorphisms to these images, also for a retract of a collar object. This extension is unique up to unique comparison fixing the original functor, and the same restriction extends natural transformations. Both vertical functors are equivalences. The square proves~\eqref{excision}. The proof applies to the geometric collared gluings of the theorem, including finite disjoint seams. When described by increasing regular pieces, any diagram, relation or finite balancing word is already supported at a finite stage.
+The upper functor before completion is Cooke's geometric equivalence. Passing to sums and retracts preserves the required universal property. Indeed, a balanced bilinear functor to an additive idempotent-complete linear category extends on sums by matrices and on an idempotent pair by the image of the induced idempotent. Naturality of the balancing restricts its isomorphisms to these images, also for a retract of a collar object. This extension is unique up to unique comparison fixing the original functor, and the same restriction extends natural transformations. Both vertical functors are equivalences. The square proves~\eqref{excision}. The only gluing input in this step is the theorem for diagrams. Neither the regional equivalence nor the construction of the lower comparison used it.
 \end{proof}
 
 This construction specifies the collar actions on a system initially given only on inclusions. If a separate action of embeddings is part of the physical data, identification with that action requires agreement on disk diagrams and collar motions. The result is a planar excision theorem in linear categories. It makes no claim that an ordinary quotient computes a derived tensor product in an arbitrary target.
@@ -318,7 +364,8 @@ In the symmetric pointed category with charges $\Z/2$ and trivial twist, the two
 \section{The pointed branch and graph locality}\label{xue}
 We now use I and drop M. The simple labels form a finite Abelian group $G$. Their self-braidings give a quadratic function $q:G\to\Uone$ with polarization $B(g,h)=q(g+h)/(q(g)q(h))$. Pointed braided fusion categories with a marked group are classified up to braided equivalence by these data~\cite[Proposition 2.41]{DGNO}.
 
-\subsection{Producing the two axioms of Xue}
+\subsection{Locality of edge moves}
+The question of which graph experiments can arise from a single disk theory was inspired by Xue's formulation of Abelian excitation statistics~\cite[Definition III.3]{Xue}. His configuration rule specifies the effect of a move on charge labels. His locality rule controls nested commutators even when every pair of supports intersects. We explain how both properties arise for a geometric choice of edge moves and then test the converse.
 Embed a finite connected simple graph $\Gamma$ in a disk. Orient its edges, take a set $G_0$ of nonzero generators, and put
 \[
  A_\Gamma=\{a\in G^{V(\Gamma)}:\textstyle\sum_v a_v=0\},\quad
@@ -330,7 +377,7 @@ Use the direct sum $\cH_\Gamma=\bigoplus_{a\in A_\Gamma}\Hom(\one,\bigsqcup_v a_
 An instruction $s=(vw,g)$ creates $(-g,g)$ on a thin band and fuses separately at $v$ and $w$. The unitary fusion at one end depends only on the instruction and the charge already at that end. Reserve parallel lanes for different instructions, with overlaps confined to common vertex ports. This is a specific implementation of elementary moves.
 
 \begin{prop}\label{xueprop}
-These instructions realize both axioms of Xue~\cite[Definition III.3]{Xue}, with graph supports. In particular, for $[u,v]=u^{-1}v^{-1}uv$,
+For the edge instructions above, write $[u,v]=u^{-1}v^{-1}uv$ and take supports in the embedded graph. Then there are phases $t_s(a)\in\R/\Z$ such that
 \begin{align}
  U_s|a\rangle&=\exp(2\pi i t_s(a))\,|a+d_s\rangle,\label{config}\\
  [U_{s_k},[\ldots,[U_{s_2},U_{s_1}]\ldots]]&=1
@@ -374,7 +421,7 @@ At three like-oriented incoming ports in clockwise order, the quantity
 $D_{12}+D_{23}-D_{13}$ is invariant under separate endpoint phases. All three translations change the central charge by the same element, so the central differences cancel, and the leaf phases do not enter. In a uniform disk it has the same value at both junctions. Indeed the pair comparisons are local to the central disk by the proof of Proposition~\ref{xueprop}. Choose the same three fusion paths there at the two sites, ignoring the unused bridge port. They give identical squares for the same central charge. Any other choices cancel from the indicated combination. The table gives $0$ at one junction and $1/2$ at the other. It fails the uniform extension test for every $q$.
 \end{example}
 
-Thus the graph branch recovers the complete nested locality identities for a class of generators. The converse problem contains a genuine geometric uniformity requirement. Xue also allows collinear configurations, whereas the direct sum above retains orthogonal lines.
+The example separates graph locality from uniform realizability in a disk. Even for orthogonal configuration lines the extension requires a common calibration of the junctions. Our test is restricted to that setting. The more general formulation in~\cite{Xue} also allows distinct configurations to be collinear.
 
 \section{Models and the scope of the axioms}
 \begin{table}[htbp]\centering
@@ -409,6 +456,7 @@ The short-carrier proof uses balls in any dimension. At the fundamental groupoid
 \begin{thebibliography}{99}
 \bibitem{AF} D.~Ayala and J.~Francis, \emph{Factorization homology of topological manifolds}, \arx{1206.5522}.
 \bibitem{BBJ} D.~Ben-Zvi, A.~Brochier and D.~Jordan, \emph{Integrating quantum groups over surfaces}, \arx{1501.04652}.
+\bibitem{BH} J.~Brown and B.~Ha\"ioun, \emph{Skein categories in non-semisimple settings}, \arx{2406.08956}.
 \bibitem{Cooke} J.~Cooke, \emph{Excision of skein categories and factorisation homology}, \arx{1910.02630}.
 \bibitem{DGNO} V.~Drinfeld, S.~Gelaki, D.~Nikshych and V.~Ostrik, \emph{On braided fusion categories I}, \arx{0906.0620}.
 \bibitem{EP} P.~Etingof and D.~Penneys, \emph{Rigidity of non-negligible objects of moderate growth in braided categories}, \arx{2412.17681}.
@@ -421,6 +469,7 @@ The short-carrier proof uses balls in any dimension. At the fundamental groupoid
 \bibitem{HA} J.~Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{\emph{Higher Algebra}}, September 2017.
 \bibitem{RT} N.~Yu.~Reshetikhin and V.~G.~Turaev, \href{https://www.math.ucla.edu/~mopie/Reshetikhin_Turaev.pdf}{\emph{Ribbon graphs and their invariants derived from quantum groups}}, Commun. Math. Phys. \textbf{127} (1990), 1--26.
 \bibitem{SKK} B.~Shi, K.~Kato and I.~H.~Kim, \emph{Fusion rules from entanglement}, \arx{1906.09376}.
+\bibitem{Tham} Y.~H.~Tham, \emph{On the category of boundary values in the extended Crane--Yetter TQFT}, \arx{2108.13467}.
 \bibitem{Xue} H.~Xue, \emph{Statistics of Abelian topological excitations}, \arx{2412.07653}.
 \end{thebibliography}
 \end{document}

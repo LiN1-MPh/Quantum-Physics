@@ -12,15 +12,15 @@ What can a laboratory infer from the geometry of the region in which it operates
 
 ## Results and reading guide
 
-**I.** Section 2 lists the assumptions and separates the optional invertibility and winding tests. Disk enlargement produces coherent motion. Positivity, finite generation and separation by exterior vacuum matrix elements give duals. Independent simple windings let one construct charge projectors and prove the comparison with ribbon diagrams. The geometric skein gluing theorem then gives planar excision. Section 7 compares a class of endpoint instructions with [Xue's two axioms](https://arxiv.org/abs/2412.07653) and gives an obstruction to the reverse extension.
+**I.** Section 2 lists the assumptions and separates the optional invertibility and winding tests. Disk enlargement produces coherent motion. Positivity, finite generation and separation by exterior vacuum matrix elements give duals. Independent simple windings let one construct charge projectors and prove the comparison with ribbon diagrams. Section 5 constructs the vacuum decomposition inside a disk. Section 6 builds the collar actions from inclusions before applying the geometric skein gluing theorem. This gives excision for the additive, idempotent-complete linear balanced product. Section 7 gives a finite test for deciding whether a table of phases on an embedded graph comes from local endpoint operations in one disk theory.
 
-**II.** The main theorem classifies projective spectral-flow actions on states clean in a collar of a proper subsurface $R$ of the torus. This retains probes outside the tested region. With convergent crossing readings the group is
+**II.** The main theorem classifies projective spectral-flow actions on states clean in a collar of a proper subsurface $R$ of the torus. This retains probes outside the tested region. With convergent crossing readings in a fixed calibration the group is
 
 $$
 \mathcal G(R)\simeq H_1(R;\mathbb Z_2\oplus\mathbb Z_2).
 $$
 
-Section 5 distinguishes weakly perturbed base points from loops confined to a convex gapped neighborhood. For a general admissibly connected endpoint the construction of all labels permits sublinearly growing range. The appendices recover the finite point processes from local vacuum tests and give an exactly gapped counterexample to a strict reduced-support rule. Equality of responses is a coarser question than homotopy of Hamiltonian paths.
+Section 5 distinguishes weakly perturbed base points from loops confined to a convex gapped neighborhood. For a general admissibly connected endpoint the construction of all labels allows range $O(L^\delta)$ for any fixed $0<\delta<1$. Equality of actions is independent of the preparation path. Charge names across lattice sizes require a calibration. The appendices recover the finite point processes from local vacuum tests and give an exactly gapped counterexample to a strict reduced-support rule. The classification concerns the image of the response map. Injectivity on homotopy classes is open here.
 
 **III.** Here $R$ denotes the radical of the full winding pairing on a finite charge group $A$. At fixed marked disk data, the regional operations in the stated uniform planar setting are classified by
 
@@ -35,6 +35,8 @@ $$
 =\bigl(|A/T_{\mathrm{s}}|^h,\ |A/R|^h,\ |A/K|^h\bigr).
 $$
 
+Section 6 also describes the comparison on simple objects. At each total charge it is pullback along the winding map from $(A/K)^h$ to the character group of $(A/T_{\mathrm{s}})^h$. A simple channel can disappear or split. The first two rows of the binary example have identical cut data and different nested transfers. The hypotheses keep the plane and its point at infinity fixed.
+
 **A short route through the examples.** Start with the four-by-four winding table in Paper I, Section 8. Next read the crossing estimate in Paper II, Section 3. Then compare the four rows for a symmetric binary charge in Paper III, Section 7. Two choices of allowed experiments in the same toric code give different rows. Counting regional systems therefore differs from counting Hamiltonian phases.
 
 ## Reproducing the examples
@@ -48,10 +50,10 @@ python3 -B verify.py
 | Check | What it tests |
 | --- | --- |
 | [Disk experiments](checks/check_disks.py) | All 128 neutral inputs and 49 ordered instruction pairs of the two junctions, the triangle obstruction, and small projector identities |
-| [Crossing labels](checks/check_response.py) | Primal and dual intersection data on square cellulations, filling a hole, a punctured torus and the electric-magnetic permutation |
+| [Crossing labels](checks/check_response.py) | Primal and dual intersections, common stabilizer reductions on the clean and crossing sectors of a collared annulus, filling, a punctured torus and the electric-magnetic permutation |
 | [Readout calculator](checks/probes.py) | Fourier inversion, 341 synthetic crossing records and rejection of an incompatible phase |
 | [Weak-field example](checks/check_chain.py) | Row symmetries, the half-chain support calculation, small spectra and reflection matrices, with a higher-precision check of small pivots |
-| [Regional classification](checks/check_flags.py) | Flag orbits, 3,366 labeled forests and direct ranks of gluing matrices over a finite field containing the required roots of unity |
+| [Regional classification](checks/check_flags.py) | Flag orbits, 3,366 labeled forests, and ranks and primitive-idempotent images for 114 gluing maps over a finite field containing the required roots of unity |
 | [Probe extensions](checks/check_extensions.py) | Prime-index extension steps in 80 small quadratic groups with exact rational phases |
 
 The scripts check finite examples. General statements and their hypotheses are in the proofs.

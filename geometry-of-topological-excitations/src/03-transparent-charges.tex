@@ -11,7 +11,7 @@
 {Transparent Charges, Regional Operations, and the Defect of Gluing}
 {\fontsize{22.25}{26}\selectfont Transparent Charges, Regional Operations,\\and the Defect of Gluing}
 \begin{synopsis}
-Fix a pointed unitary braided disk theory with charge group $A$, quadratic function $q$ and transparent subgroup $R$. We classify uniform planar systems of regional operations distinguished by complementary vacuum readings. The classification is a flag of subgroups $\Ts\le\Tn\le K\le R$. Two subgroups describe transfers between separated or nested components. The third is the common kernel of the annular probes. A forest of containments gives every map space, and each flag admits an explicit realization. For a disk with $h$ holes assembled from two disks, the blank comparison has source dimension $|A/\Ts|^h$, rank $|A/R|^h$ and target dimension $|A/K|^h$. Thus a cut can lose and miss channels simultaneously. We also compute the order of the smallest fusion-closed group of invertible probes realizing any prescribed $K$ with no transfers.
+Fix a pointed unitary braided disk theory with charge group $A$, quadratic function $q$ and transparent subgroup $R$. We classify systems of regional operations in a fixed plane, with uniform availability and faithful exterior vacuum tests. The classification is a flag of subgroups $\Ts\le\Tn\le K\le R$. Two subgroups describe transfers between separated or nested components. The third is the common kernel of the annular probes. A forest of containments gives every map space, and each flag admits an explicit realization. For a disk with $h$ holes assembled from two disks, the blank comparison has source dimension $|A/\Ts|^h$, rank $|A/R|^h$ and target dimension $|A/K|^h$. We identify which simple channels are killed and which split across the cut. We also compute the order of the smallest fusion-closed group of invertible probes realizing any prescribed $K$ with no transfers.
 \end{synopsis}
 
 \section{How much does a disk determine?}
@@ -37,7 +37,9 @@ Here $\Ts$ is the group of possible charge changes in one of two separated disks
 The classification refers to allowed preparations, operations and comparisons. Different restrictions of one physical system can give different flags. Paper~II~\cite{II} treats another equivalence relation, on responses of supported Hamiltonian loops. In particular it uses $R$ for a spatial region, while $R$ throughout this paper denotes the radical in~\eqref{radical}.
 
 \lead{Related questions}
-Casini, Huerta, Magan and Pontello~\cite{CHMP} study order parameters and operators beyond additively generated regional algebras. Casini and Magan~\cite{CM} discuss choices of mutually local operators and completeness of nets. Our finite setting retains charged inputs, maps between different inputs, the nesting in a fixed plane and all coherent exterior readings. We compute both the allowed changes of component charge and the rank of a specific gluing map. The result complements the modular reconstruction of Paper~I~\cite{I}, where independence of simple windings leaves no such choices. The final probe construction is related to minimal nondegenerate extensions, studied for example in~\cite{Nik}. We do not classify the extensions themselves.
+The distinction between additive and larger regional algebras, the pairing of charge transporters with measurements, and choices of mutually local operators are central in~\cite{CHMP,CM}. Casini and Magan~\cite[Sections 5--6]{CM2} study sectors for disconnected regions and shells, including the effect of $\pi_0$-completion. Holfester and Sorce~\cite{HS} analyze algebraic locality and Gauss laws on lattices. The common locality constraint here is that a measuring loop must annihilate the charge of a disjoint transfer. We keep charged source and target lists and do not impose maximality or complete the net. A transfer on separated disks and one on a nested pair may have different availability in the fixed plane.
+
+The question is whether all these choices, their relations on arbitrary regions, and the comparison across a specified cut can be recovered from three elementary experiments. Paper~I~\cite{I} treats modular reconstruction. Here the disk theory can be degenerate. The last section deals with the cost of adding loop probes. Closely related problems include realizing Abelian theories by subsystem codes~\cite{ECD}, classifying mixed-state orders~\cite{EC}, and computing minimal nondegenerate extensions of symmetric categories~\cite{Nik}. We count a fusion-closed set of probe labels and do not classify modular extensions or microscopic phases.
 
 \section{Data and equivalences}\label{inputs}
 A regular region $U$ is the interior of a finite union of compact smooth collared planar surfaces with disjoint closures. Regions are bounded but may be enlarged arbitrarily. Its complement for testing is $\R^2\setminus\overline U$. Denote the number of bounded complementary components by $h(U)$. For a planar regular region this is $b_1(U)$, also in the disconnected case. Write $a$ for a finite list of labeled points in disjoint small disks in $U$, and $|a|\in A$ for its sum.
@@ -45,13 +47,13 @@ A regular region $U$ is the interior of a finite union of compact smooth collare
 We state the assumptions independently of any reconstruction theorem. The letters in parentheses refer to the operational hypotheses of Paper~I.
 
 \ax{K, L, R1}{Time, placement and reuse}
-There are linear dagger categories $\PP(U)$ with the indicated point lists, a blank $\one$, covariant reuse for inclusions and simultaneous placement in disjoint open sets. Reuse preserves time composition, identities and dagger. One may perform a map with spectator identities. Actions on disjoint regions commute in their union. Multiple placements, reuse and regrouping use coherent unitary comparisons. We assume no factorization of the entire category on disjoint unions.
+There are linear dagger categories $\PP(U)$ with the indicated point lists, a blank $\one$, covariant reuse for inclusions and simultaneous placement in disjoint open sets. Reuse preserves time composition, identities and dagger. One may perform a map with spectator identities. Actions on disjoint regions commute in their union. Multiple placements, reuse and regrouping use coherent unitary comparisons. In particular the list and the map obtained by performing two disjoint steps are identified with those obtained by performing each with the other sites as spectators, in either order. We assume no factorization of the entire category on disjoint unions.
 
 \ax{R2, O}{Finite support and point sector}
 Every finite experiment and every finite equality has a witness in a common compactly contained regular subregion, after replacing point disks by smaller representatives if necessary. All objects are obtained up to unitary isomorphism by finite sums and orthogonal projection images of point lists. General open sets are treated by filtered extension. It suffices to classify maps on lists, with their full operations and relations.
 
 \ax{D}{Marked disks}
-On topological disks, with the supplied placement and path identifications, use the fixed unitary pointed disk theory. Maps between lists form a line if their total charges agree and vanish otherwise. All local moves, fusions, pair creations and their adjoints may be used, with their calibrated ribbon evaluations. Curved topological disks can equivalently be treated by charts with the corresponding coherent disk identifications. Throughout, $B(t,x)$ is the phase for changing an overcrossing to an undercrossing in the chosen orientation, inverted if the orientation is reversed.
+On topological disks, with the supplied placement and path identifications, use the fixed unitary pointed disk theory. Maps between lists of simple labels form a line if their total charges agree and vanish otherwise. All local moves, fusions, pair creations and their adjoints may be used, with their calibrated ribbon evaluations. Curved topological disks can equivalently be treated by charts with the corresponding coherent disk identifications. Throughout, $B(t,x)$ is the phase for changing an overcrossing to an undercrossing in the chosen orientation, inverted if the orientation is reversed.
 
 \ax{E}{Exterior detection}
 For $f:a\to b$ in a regular $U$, append any static list $c$ in the complement. In a large disk containing everything, test all matrix elements
@@ -59,10 +61,10 @@ For $f:a\to b$ in a regular $U$, append any static list $c$ in the complement. I
         \beta^\dagger(f\sqcup1_c)\alpha,\qquad
         \alpha:\one\to a\sqcup c,\quad \beta:\one\to b\sqcup c .
 \end{equation}
-If all vanish, $f=0$. A fixed nonzero reading requires $|a|=|b|$. Moreover, all the disk arrows $f\sqcup1_c$, including those on lists of nonzero total charge, are determined by these readings. Add a compensating charge farther out. Tensoring by it is faithful because it is invertible, and a neutral simple list has a vacuum line.
+If all vanish, $f=0$. A nonzero reading requires $|a|=|b|$. Moreover, all the disk arrows $f\sqcup1_c$, including those on lists of nonzero total charge, are determined by these readings. Add a compensating charge farther out. Tensoring by it is faithful because it is invertible, and a neutral simple list has a vacuum line.
 
 \ax{U}{Uniform availability}
-Orientation-preserving ambient isotopies of the plane preserve availability of experiments with the transported disk calibration. We need this only for blank annular readings, two-disk transfers, and transfers between a disk and a surrounding annulus. No choice of a representation of the isotopy group is included. In particular we keep the point at infinity fixed. The same abstract disjoint union can have two distinct nesting types.
+Orientation-preserving ambient isotopies of the plane preserve availability of experiments with the transported disk calibration. We need this only for blank annular readings, two-disk transfers, and transfers between a disk and a surrounding annulus. Here availability means that the transported local experiment, including its calibrated disk comparisons, can be performed. No representation of the isotopy group or action of all open embeddings is included. In particular we keep the point at infinity fixed. The same abstract disjoint union can have two distinct nesting types.
 
 \begin{definition}
 Equivalence means a family of complex linear unitary equivalences preserving the marked disk calibration, reuse, placement, dagger and all exterior comparisons up to compatible unitary natural isomorphism. The marking fixes the simple particle names. For an extension of one such system by another we require a readout-preserving functor with the same compatibilities and identity on calibrated point lists. Additional operations in the target are allowed.
@@ -109,10 +111,18 @@ For the converse root the incidence tree at the unbounded region. Along the oute
 For $U=\coprod_i U_i$ write
 $t_i=|b_i|-|a_i|$ for the charge change in component $i$ of a map $a\to b$. For any nonzero map, $\sum_i t_i=0$ by E. Define $\Ts$ as the set of possible values in one of two separated disks, over all nonzero maps and point lists. Define $\Tn$ using the inside disk in the union of a disk and a disjoint annulus surrounding it. These are joint operations in the respective unions.
 
+\begin{lemma}[A transparent reference]\label{reference}
+In an ambient disk fix two ordered output sites of charges $t,-t$ with $t\in R$, and fix a unit pair creation there with no spectators. Realize it by a cup and a path, adjusting its phase. Its value in the presence of stationary spectator sites is independent of the interior route after the same empty-background normalization. It intertwines disk steps on the spectators away from its endpoints.
+\end{lemma}
+\begin{proof}
+Create the cup near one endpoint and move the other end. With frames fixed there, the differences of two motions are generated by windings around punctures of the disk, and by a frame turn if framed paths are used. A winding around a spectator $x$ gives $B(t,x)^{\pm1}=1$. Winding around the fixed end also gives one. Frame turns contribute the same scalar with and without spectators, removed by the normalization. Equivalently, forgetting the spectators removes only pure braids of the moving end around the forgotten sites. For a spectator move, put its projected diagram transverse to the route away from coupons. Exchanging the time order replaces overcrossings by undercrossings, each with ratio one. Naturality moves the crossings past a fusion coupon. This proves the intertwining statement, including pair creation and annihilation. No half exchange of the two ends is used. Thus $q(t)=-1$ is allowed.
+\end{proof}
+
 \begin{lemma}[Transfer normalization]\label{transferlemma}
 The two sets are subgroups with $\Ts\le\Tn\le K$. Whenever a change $t$ occurs in either geometry, a unitary joint creation of $t,-t$ is available there. Its ambient disk readings can be chosen to be those of a fixed transparent connecting string on every background.
 \end{lemma}
 \begin{proof}
+
 \emph{Detection obstruction.}
 Choose a nonzero exterior reading and put a measuring circle around the distinguished disk, separated from both operating components. Move background points within their complementary components to avoid the circle. For each $\chi\in H$ the ratio of the two eigenvalues before and after the operation is $\chi(t)$. The background contribution cancels. Commutation in the union with the measuring circle makes this ratio one on the nonzero matrix element. Hence $t\in K\le R$.
 
@@ -120,12 +130,12 @@ Choose a nonzero exterior reading and put a measuring circle around the distingu
 Choose a witness in a smaller core of the same topology with room in each component. For each component add $-|a_i|$ in a free margin as a spectator to that core. To retain a nonzero matrix element, place the opposite compensating charge in the corresponding original complementary component. The complementary components of the core and the original region are in bijection. The core sees unchanged total background in each. The two exterior lists are therefore related by exterior unitary moves, so nonvanishing is preserved. Now use unitary disk operations inside each component to replace the neutral source by the blank and collect the output into $t,-t$.
 
 \emph{Reference and background dependence.}
-In an ambient disk choose a reference creation $S_t$ joining the two endpoints by an untwisted simple path. This is a coordinate for comparison. Its availability within the disconnected support is still to be proved. The ratio of the actual creation to the reference, in each neutral background, is a scalar $F$. It depends only on the complementary totals. Indeed a background motion crossing the reference changes the order of the two lines by $B(t,x)^{\pm1}=1$, and fusion coupons slide by naturality. Locally fix the frames at the ends. A change of reference framing contributes a fixed scalar. Transparency here uses full winding, also for a transparent fermion.
+In an ambient disk choose a reference creation $S_t$ joining the two endpoints by an untwisted simple path. This is a coordinate for comparison. Its availability within the disconnected support is still to be proved. The ratio of the actual creation to the reference, in each neutral background, is a scalar $F$. It depends only on the complementary totals. Indeed exterior disk steps intertwine the actual creation by L and the reference by Lemma~\ref{reference}. Each exterior list with given component totals can be reached from any other by such unitary steps.
 
 For two disks there is just one complementary total and $F$ is a nonzero constant. For the nested union there is a gap and an exterior. Call the gap total $z$. Enlarge the union to a connected annulus leaving a small witness hole in the gap. Choose the reference path avoiding that hole. In the new annulus $S_t$ is available by ordinary disk moves. Composing with its adjoint gives an endomorphism with reading $F(z)$. Every $z$ fits in the retained hole. By Proposition~\ref{end}, $F\in\Fun(A/K,\C)$.
 
 \emph{Uniform normalization.}
-In the nested case use the inner and outer margins of the annular component to create an auxiliary $g,-g$, execute the original map on the core, and remove the auxiliary pair using a path avoiding the output points. Denote the new ratio by $F_g$. The same witness-hole argument gives $F_g\in\Fun(A/K,\C)$. The operations before and after are unitary on the relevant lines, so $|F_g(z)|=|F(z+g)|$. A possible phase is harmless. The supports of the $F_g$ cover $A/K$. Proposition~\ref{end} allows us to weight the source by the functions
+In the nested case use the inner and outer margins of the annular component to create an auxiliary $g,-g$, execute the original map on the core, and remove the auxiliary pair using a path avoiding the output points. Denote the new ratio by $F_g$. The annular core and the original annulus have corresponding complementary regions. Every old gap total can be placed in the original gap. Thus the original and core ratios agree for all totals, including $z+g$. The same witness-hole argument gives $F_g\in\Fun(A/K,\C)$. The operations before and after are unitary on the relevant lines, so $|F_g(z)|=|F(z+g)|$. We allow for any phase in this comparison. The supports of the $F_g$ cover $A/K$. Proposition~\ref{end} allows us to weight the source by the functions
 \[
                   w_g(z)=\frac{\overline{F_g(z)}}
                          {\sum_{g'}|F_{g'}(z)|^2}.
@@ -181,7 +191,7 @@ Fix a flag~\eqref{flag} and let $H=K^\perp$. On point lists use finite linear co
 \item A joint pair creation $t,-t$ is available on two separated disks for $t\in\Ts$. For $t\in\Tn$ it is also available on a disk and a surrounding annulus, with the other endpoint in that annulus. Evaluate this instruction in the large disk by a fixed transparent reference string, with a calibration of its local frames and phase.
 \end{enumerate}
 
-The declared support of the last instruction specifies where it can be reused. Its comparison string in the larger disk gives no permission to operate in the intervening gap. For a word in $U$, evaluate in a sufficiently large disk with every additional static list outside $\overline U$. Take equality of the resulting disk arrows for all such lists. For imposed spectators that overlap a reference route, perturb its interior away from them. Detours around any spectator differ by full monodromy of a transparent label and therefore do not change the result. A choice of the reference phase for each creation is made once and reused. All ordinary disk arrows are interpreted in their fixed calibration.
+The declared support of the last instruction specifies where it can be reused. Its comparison string in the larger disk gives no permission to operate in the intervening gap. For a word in $U$, evaluate in a sufficiently large disk with every additional static list outside $\overline U$. Take equality of the resulting disk arrows for all such lists. For each creation fix its empty-background arrow once. When evaluating a word, treat the other sites present at that step as spectators. Lemma~\ref{reference} permits detours around them in every larger disk with the chosen normalization. All ordinary disk arrows are interpreted in their fixed calibration.
 
 \begin{lemma}\label{well}
 These rules define a system satisfying the assumptions of Section~\ref{inputs}, with exactly the specified flag.
@@ -189,7 +199,7 @@ These rules define a system satisfying the assumptions of Section~\ref{inputs}, 
 \begin{proof}
 First check disjoint interchange on generators. Ordinary disk steps commute in disjoint supports. A disk step disjoint from a measuring circle stays on one side and preserves the total there. A joint transfer changing that total contributes only $\chi(t)=1$. Two measurements are diagonal. The reference route for a transfer can meet the spatial projection of another disjoint step. Reversing time order replaces overcrossings by undercrossings. At each interchange the ratio is $B(t,x)^{\pm1}=1$. Choose crossings away from coupons, using naturality to slide them when needed. The same argument applies to two transfer routes. Pair creations have disjoint endpoints, so no exchange of coincident ends is involved. In particular a transparent fermion causes no residual single-exchange assumption.
 
-Dagger and time composition preserve the disk-arrow relations by evaluation with the same spectators. Reuse into a larger region restricts the available exterior lists. Adding a spectator in a disjoint open region merely tests the original arrow with a larger list, and interchange gives arbitrary disjoint placement. These observations prove stability of the relations under contexts. On a disk, all annular readings inside are scalars on the local point lists. A transparent reference may be chosen inside the disk, and no exterior point can lie in a bounded hole of that disk. Thus evaluation agrees with an existing disk map, also with spectators. All disk maps were allowed. A nonzero disk reading on any total charge is detected by adding a compensating charge farther out, proving E. Uniformity follows from transporting the generators and frames.
+Dagger and time composition preserve the disk-arrow relations by evaluation with the same spectators. Reuse into a larger region restricts the available exterior lists. For disjoint placement with a word $v:c\to d$, first perform the replaced word with the sites $c$ stationary, then perform $v$ with the resulting sites stationary. Equality of the first disk arrows holds with these extra spectators. Interchange identifies this order with any interleaving. This proves stability under time-dependent disjoint contexts using only the static tests. On a disk, all annular readings inside are scalars on the local point lists. A transparent reference may be chosen inside the disk, and no exterior point can lie in a bounded hole of that disk. Thus evaluation agrees with an existing disk map, also with spectators. All disk maps were allowed. A nonzero disk reading on any total charge is detected by adding a compensating charge farther out, proving E. Uniformity follows from transporting the generators and frames.
 
 No unintended transfer is generated. In a larger region, a disk operation preserves the charge of its component. A two-disk transfer changes subtree totals by elements of $\Ts$. If the endpoints of a nested transfer remain in different components after reuse, their components lie in one tree because the outer component contains a circle enclosing the inner endpoint. Its root total is unchanged and the other changes belong to $\Tn$. These restrictions persist under composition, adjoints and sums of parallel maps. Thus~\eqref{forest} holds for every nonzero word and the specified generators realize both transfer groups.
 
@@ -198,7 +208,9 @@ To check the annular kernel, take a blank annular word. Omit its measuring circl
 Finally each finite collection of words and their supports fits inside a smaller collared region of the same topology. Elementary supports are taken with compact room. Equalities persist on a sufficiently large such core, because each enlarged complementary component of the core is connected to its original one. Slide all new spectators back into the original complement and apply disjoint interchange. This proves R2 on regular regions. Extend by filtering on general opens and take finite sums and projection images. By the finite-dimensional faithful disk readings, the resulting corners carry the required positive dagger.
 \end{proof}
 \subsection{Uniqueness, including inclusions}
-For exterior lists $c$ let $\mathcal T_U(a,b)$ be the product of the corresponding ambient disk map spaces from $a\sqcup c$ to $b\sqcup c$. Neutral lists suffice for injectivity, and the compensation argument after~\eqref{exterior} fixes the other entries. As usual the large disk may be enlarged coherently. For an inclusion $U\subset V$ there is a square
+For exterior lists $c$ let $\mathcal T_U(a,b)$ be the product of the corresponding ambient disk map spaces from $a\sqcup c$ to $b\sqcup c$. Neutral lists suffice for injectivity, and the compensation argument after~\eqref{exterior} fixes the other entries.
+
+Here are the list coordinates for the comparison. Retain the small labeled disks of a list as part of its presentation and place them directly in each containing region. For $U\subset V$ identify the reused list with this direct placement by the R1 comparison for the small disks, $U$ and $V$. Conjugate the reused maps by these identifications at their two ends. On a chain of inclusions the identifications compose by R1 coherence. The same argument for concatenated lists treats disjoint placements and includes the empty list. Thus we can calculate on lists with literal reuse of the sites, without assuming strictly associative choices in the original categories. For an inclusion $U\subset V$ there is a square
 \begin{equation}\label{square}
 \begin{tikzcd}[row sep=16pt,column sep=54pt]
  \Hom_U(a,b)\arrow[r,"\mathrm{reuse}"]\arrow[d,"\mathrm{evaluate}"']&
@@ -221,17 +233,19 @@ The canonical disjoint-placement functor from the completed tensor product of th
 A nonzero transfer gives a map absent from the source. Conversely if both groups vanish, condition~\eqref{forest} is equality of total charge component by component. The product of the individual Fourier bases on the components remains independent on the union. In background coordinates it is the triangular change from individual totals to sums over descendants used in Proposition~\ref{end}, with known shifts from the point lists. It is invertible. This proves full faithfulness on lists, and O gives the completed equivalence.
 \end{proof}
 
-Demanding reuse under arbitrary orientation-preserving open embeddings is a different strengthening. Even permission to move the inside disk to the outside of its annulus, keeping the abstract disjoint union, forces $\Tn=\Ts$. Reuse the normalized unitary, then fill the now empty annulus to a disk avoiding the other component. The fixed-plane hypotheses do not supply this embedding.
+Demanding reuse under arbitrary orientation-preserving open embeddings is a different strengthening. Even permission to move the inside disk to the outside of its annulus, keeping the abstract disjoint union, forces $\Tn=\Ts$. Reuse the normalized unitary, then fill the now empty annulus to a disk avoiding the other component. This is a necessary condition for such covariance. We have not constructed an action of the larger embedding category from that condition.
 
 \section{Computing the comparison across a cut}\label{glue}
-Let a disk $W$ with $h$ holes be the union of two disks $L_-,L_+$ overlapping in $k=h+1$ disjoint strips. Use a standard collared placement with the strips ordered along the cut. Let $C$ be their union and $\cB=\PP(C)$. Stacking in the normal coordinate defines a monoidal structure on $\cB$ and module actions on the two disk categories. Use the universal linear category for balanced bilinear functors, followed by additive idempotent completion.
+Let a disk $W$ with $h$ holes be the union of two disks $L_-,L_+$ overlapping in $k=h+1$ disjoint strips. Use a standard collared placement with the strips ordered along the cut. Let $C$ be their union and $\cB=\PP(C)$. Stacking in the normal coordinate defines a monoidal structure on $\cB$ and module actions on the two disk categories. Use the universal linear category for balanced bilinear functors, followed by additive idempotent completion. The action of a pointed seam is related to the module-category calculations in~\cite[Theorem 7.15]{GP} and, for braided coefficients,~\cite[Theorem 2.5]{Dec}. We give the presentation and determine its specific functor to exterior readings.
 
 \figp[.96]{seam}{Two disks meeting along three strips give a region with two holes. A balanced transfer assigns a charge to each strip. Relative to the bottom strip, the other two give independent cycles of the two-vertex graph.}
 
 \subsection{Constructing the functor before testing it}
-In the word model move the two inputs to reference disks away from the seam. Acting by a strip list places it at specified parallel sites on the corresponding side and collects those sites by fixed disk paths. In a multiple action use the natural comparisons between successive and simultaneous collection, chosen by sliding through ordered parallel subcollars. These comparisons satisfy the module pentagon by the contractibility of ordered subdivisions of the normal interval and disk path coherence. The balancing reverses collection on the left, passes the sites across the strips, and collects them on the right.
+First, every trim of a disk piece to a shorter disk is an equivalence by D. An inclusion from a union of shortened strips to $C$, one per strip, is also an equivalence. Indeed both have no holes and the same componentwise criterion~\eqref{forest}. Every nonzero map space on lists is a line generated by a unitary, which stays unitary after inclusion. Each list can be moved into the shorter strips and O handles summands. This argument uses no modularity and no claim about gluing.
 
-This prescription is natural for disk steps. For a transfer between seam components use the same transparent reference string on both sides. The large-disk comparisons differ by moving its route across other lines, with ratios $B(t,x)=1$, and the endpoint frames are transported together. Evaluating with all exterior spectators gives equality by E. Strip unions have no holes and Theorem~\ref{forestformula} shows that these operations span every seam map. This checks balancing for the whole seam category, even if it is larger than the tensor product of its strip categories. We obtain the comparison
+Choose quasi-inverses to these inclusions with unitary counits. To multiply, lift to two ordered subcollars with a gap and place side by side. For an action, use a trimmed disk piece and a subcollar. For the comparison place two lifted disk inputs on opposite sides of the gap. A nested choice of trims is compared by lifting the ratio of the two counits through the larger inclusion. These lifts are natural on every map of the strip union, including joint transfers. They compose transitively by faithfulness. Nearby ordered choices have an ordered common enlargement. Subdivision of the convex space of interval endpoints therefore identifies all choices independently of path, by the refinement argument of Paper~I, Section~6.
+
+In an iterated placement choose the inner slots inside the final slot of the group. The counit then identifies its lift with the already placed inputs. Comparing the two parenthesizations through the simultaneous ordered slots of a left input, a seam input and a right input gives the balancing. For any number of factors the comparisons telescope to the same ordered placement, giving both module pentagons and the balancing relation. On point lists one may use disk paths for the lifts and collection. The balancing then passes the sites across the strips. This constructs a functor
 \begin{equation}\label{compare}
       J:\PP(L_-)\boxtimes_{\cB}\PP(L_+)\longrightarrow\PP(W).
 \end{equation}
@@ -281,17 +295,35 @@ Indeed moving a probe across its dual cycle gives the corresponding full winding
 For $h\ge1$ equality of the three sizes is equivalent to $\Ts=K=R$ by the flag. In this case the functor is fully faithful on the generating pairs. Every point list in the connected target can be collected into one disk by disk steps. The remaining projection images lift by full faithfulness and completion. This proves essential surjectivity.
 \end{proof}
 
-One can display the two calculations of the image as a square. Let $V$ be the source blank endomorphism space and choose the basis of stabilizer moves above. Then
+\subsection{Which simple channels survive?}
+The rank calculation determines the comparison on the completed categories. Write $X=(A/\Ts)^h$, $Z=(A/K)^h$ and define
+\[
+       \Theta: Z\longrightarrow\widehat X,\qquad
+       \Theta(z)(x)=\prod_j B(x_j,z_j).
+\]
+Here and below we use the dual cycle coordinates of~\eqref{rankchars}.
+
+\begin{cor}\label{channels}
+For each fixed total charge, the comparison identifies, up to natural isomorphism, with pullback of finite-dimensional vector spaces indexed by $\widehat X$ along $\Theta$. A source simple indexed by $\xi$ is killed if $\xi$ is nontrivial on $(R/\Ts)^h$. Otherwise it goes to the direct sum of the $|R/K|^h$ distinct target simples in $\Theta^{-1}(\xi)$, each once.
+\end{cor}
+\begin{proof}
+Fix a pair $p$ of the given total. Every other pair of that total is isomorphic to it since $\pi$ is onto. Its image generates that total in the target after sums and summands. Write $u_x=u_{p,x}$ for a stabilizer move. Evaluate $J(u_x)$ at $z=0$, balancing the total at infinity, to get $c(x)\in\Uone$ as in~\eqref{rankchars}. Evaluation is multiplicative at fixed background. Consequently
+\[
+  c(x')c(x)=\alpha(p;x,x')c(x+x').
+\]
+Thus the stabilizer twist is a coboundary even when the original seam associator is nontrivial. With $V=\End(p)$ the square
 \[
 \begin{tikzcd}[row sep=16pt,column sep=35pt]
  V\arrow[r,"J_{\Hom}"]\arrow[d,"{u_x\mapsto c(x)[x]}"']&
- D_W(\one)\arrow[d,"\mathrm{read}"]\\
- \C[(A/\Ts)^h]\arrow[r,"\mathscr F_B"']&\Fun((A/K)^h,\C),
+ D_W(Jp)\arrow[d,"\mathrm{read}"]\\
+ \C[X]\arrow[r,"{\Theta^*\circ\mathscr F}"']&\Fun(Z,\C)
 \end{tikzcd}
-\qquad
- \mathscr F_B[x](z)=\prod_j B(x_j,z_j).
+\qquad \mathscr F[x](\xi)=\xi(x)
 \]
-Here the lower left is used as a vector space. Formula~\eqref{rankchars} proves strict commutation in the chosen bases. The map factors through the quotient to $(A/R)^h$, Fourier transform there, and pullback along $(A/K)^h\to(A/R)^h$. The first step accounts for the kernel, the last for the cokernel. This also explains why comparing source and target sizes alone is insufficient.
+commutes strictly as a square of algebras. The vertical maps are isomorphisms. The primitive idempotent supported at $\xi$ therefore maps to the indicator of its fiber. The kernel of $\Theta$ is $(R/K)^h$, and its image is the annihilator of $(R/\Ts)^h$ by finite duality. Taking matrices and retracts yields the stated natural isomorphism.
+\end{proof}
+In particular equality of source and target dimensions alone does not determine the comparison. The cut between two disks also cannot detect $\Tn$ independently of $\Ts$ and $K$.
+
 \section{Examples, restrictions and counting}\label{examples}
 
 \subsection{The four versions of a symmetric binary charge}
@@ -312,7 +344,7 @@ $0$&$0$&$0$&Charge-sensitive loop, no transfers&2&1&2\\
 \end{tabularx}
 \end{table}
 
-The middle two rows require joint operations on a disconnected support. The third row passes this two-disk gluing test even though disjoint placement is not a tensor equivalence. If both disjoint tensor factorization and this annular gluing test are required, Corollary~\ref{split} and Theorem~\ref{rankthm} force $R=0$.
+The first two rows agree on every connected region and on the cut in Section~\ref{glue}. A single additional geometry separates them. Put the blank in a disk and a surrounding annulus, then ask for one unit charge in each. The corresponding map space is zero in row one and a line in row two, by~\eqref{forest}. Moving the disk outside the annulus makes both spaces zero. The middle two rows require joint operations on a disconnected support. The third row passes this two-disk gluing test even though disjoint placement is not a tensor equivalence. If both disjoint tensor factorization and this annular gluing test are required, Corollary~\ref{split} and Theorem~\ref{rankthm} force $R=0$.
 
 The first and last rows arise by restricting a single toric-code theory~\cite{Kit}. Allow only $0,e$ as free inputs and exterior probes and take equality on all such exterior readings. In the first version allow only electric strings and their linear combinations. The closed electric string $W_e$ evaluates to one on both allowed backgrounds. In the second version add the closed magnetic string $W_m$ on a narrow annulus. It can be implemented by a product of $X$ on a dual cycle, with no free magnetic endpoint. It reads $+1$ on a blank hole and $-1$ on an electric charge, by the one-crossing relation with a primal $Z$ string. On disk inputs it gives only an already available scalar.
 
@@ -430,7 +462,13 @@ A complete inventory on the annulus and on the two transfer geometries determine
 \begin{thebibliography}{99}
 \bibitem{CHMP} H.~Casini, M.~Huerta, J.~M.~Magan and D.~Pontello, \emph{Entropic order parameters for the phases of QFT}, \arx{2008.11748}.
 \bibitem{CM} H.~Casini and J.~M.~Magan, \emph{On completeness and generalized symmetries in quantum field theory}, \arx{2110.11358}.
+\bibitem{CM2} H.~Casini and J.~M.~Magan, \emph{A generalization of the DHR theorem for higher form symmetries}, \arx{2511.21810}.
+\bibitem{Dec} T.~D.~D\'ecoppet, \emph{The relative Deligne tensor product over pointed braided fusion categories}, \arx{2203.10331}.
 \bibitem{DGNO} V.~Drinfeld, S.~Gelaki, D.~Nikshych and V.~Ostrik, \emph{On braided fusion categories I}, \arx{0906.0620}.
+\bibitem{ECD} T.~D.~Ellison, Y.-A.~Chen, A.~Dua, W.~Shirley, N.~Tantivasadakarn and D.~J.~Williamson, \emph{Pauli topological subsystem codes from Abelian anyon theories}, \arx{2211.03798}.
+\bibitem{EC} T.~Ellison and M.~Cheng, \emph{Towards a classification of mixed-state topological orders in two dimensions}, \arx{2405.02390}.
+\bibitem{GP} C.~Galindo and J.~Y.~Plavnik, \emph{Tensor functors between Morita duals of fusion categories}, \arx{1407.2783}.
+\bibitem{HS} N.~Holfester and J.~Sorce, \emph{Algebraic locality and non-invertible Gauss laws}, \arx{2605.21591}.
 \bibitem{Kit} A.~Yu.~Kitaev, \emph{Fault-tolerant quantum computation by anyons}, \arx{quant-ph/9707021}.
 \bibitem{I} \seriesref{Local Processes, Braiding, and Planar Excision}{I}{01-geometric-axioms}
 \bibitem{II} \seriesref{Local Responses of Supported Gapped Loops in the Toric Code}{II}{02-supported-loops}

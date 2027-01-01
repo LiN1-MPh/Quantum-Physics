@@ -1,4 +1,4 @@
-"""Independent small checks of subgroup chains, transfer networks, and gluing ranks.
+"""Independent small checks of subgroup chains, transfer networks, gluing ranks and simple channels.
 
 Pure Python 3.9+. All Fourier calculations use exact arithmetic in F_97;
 the sample group exponents divide 96. This is a finite test, not a proof.
@@ -131,6 +131,35 @@ def reps(A,K,plus):
         avail-={plus(z,k) for k in K}
     return out
 
+def check_channels(A,plus,R,se,k,h,cycles,rows):
+    """Fourier-transform actual returned moves into primitive idempotents.
+
+    Enumerate the dual of A/se using a perfect pairing independent of the
+    winding pairing under test. Compute every idempotent on every target
+    reading, then check disjointness and predicted fiber sizes.
+    """
+    if plus is xor:
+        pair=lambda x,y: pow(-1,bin(x&y).count('1'),97)
+    else:
+        n=len(A)
+        primitive=next(u for u in range(1,97) if pow(u,n,97)==1
+                       and all(pow(u,j,97)!=1 for j in range(1,n)))
+        pair=lambda x,y: pow(primitive,x*y,97)
+    dual=[u for u in A if all(pair(u,t)==1 for t in se)]
+    assert len(dual)**h==len(cycles)==len(rows)
+    inv_size=pow(len(rows),-1,97)
+    seen=[0]*len(rows[0])
+    for xi in product(dual,repeat=h):
+        coeffs=[pow(reduce(mul,(pair(a,b) for a,b in zip(xi,x)),1),-1,97)
+                for x in cycles]
+        values=[sum(c*v for c,v in zip(coeffs,col))*inv_size%97
+                for col in zip(*rows)]
+        assert set(values)<={0,1}
+        survives=all(pair(u,r)==1 for u in xi for r in R)
+        assert sum(values)==((len(R)//len(k))**h if survives else 0)
+        seen=[a+b for a,b in zip(seen,values)]
+    assert set(seen)=={1}
+
 def gluing(name,n,plus,neg,B):
     A=frozenset(range(n))
     R=frozenset(x for x in A if all(B(x,y)==1 for y in A))
@@ -142,6 +171,7 @@ def gluing(name,n,plus,neg,B):
             # Enumerate transfers at the k=h+1 seam strips and impose pair moves.
             unused={d for d in product(A,repeat=h+1) if reduce(plus,d,0)==0}
             rows=[]
+            cycles=[]
             dst=list(product(reps(A,k,plus),repeat=h))
             while unused:
                 x=unused.pop()
@@ -149,6 +179,7 @@ def gluing(name,n,plus,neg,B):
                     return tuple(reduce(mul,(B(a,b) for a,b in zip(t,z)),1)%97 for z in dst)
                 y=read(x)
                 rows.append(y)
+                cycles.append(x[:-1])
                 todo=[x]
                 while todo:
                     t=todo.pop()
@@ -162,12 +193,13 @@ def gluing(name,n,plus,neg,B):
                                 assert read(w)==y
                                 unused.remove(w)
                                 todo.append(w)
+            check_channels(A,plus,R,se,k,h,cycles,rows)
             dims=(len(rows),rank97(rows),len(dst))
             assert dims==((n//len(se))**h,(n//len(R))**h,(n//len(k))**h)
             assert (dims[0]==dims[1]==dims[2])==(se==k==R)
             if name=='symmetric Z2' and h==1:
                 print(name,'subgroup orders',tuple(map(len,(se,ne,k))),'source/rank/target',dims)
-    print(name,'radical order',len(R),'gluing maps checked',3*len(flags))
+    print(name,'radical order',len(R),'gluing maps and simple-channel decompositions checked',3*len(flags))
 
 if __name__=="__main__":
     for r in range(1,4):
