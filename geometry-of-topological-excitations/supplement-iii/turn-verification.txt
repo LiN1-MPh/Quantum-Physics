@@ -1,12 +1,14 @@
 K3,3 equal directed turns and edges in 3 vs 2 cycles
 K5 equal directed turns and edges in 4 vs 3 cycles
 Triangle: 729 triples of total binary relations, 4 without a closed lift
-Tetrahedron: 24 turns, affine dimension 11, gauge rank 11, 1 classes, extra bit without rims = 0
-Cube: 48 turns, affine dimension 23, gauge rank 23, 1 classes, extra bit without rims = 1
-Octahedron: 72 turns, affine dimension 23, gauge rank 23, 1 classes
-Square torus: 300 turns, affine dimension 101, gauge rank 99, 4 classes
-Honeycomb torus: 300 turns, affine dimension 151, gauge rank 149, 4 classes, extra bit without rims = 1
-Genus two: 588 turns, affine dimension 297, gauge rank 293, 16 classes, extra bit without rims = 1
+Tetrahedron: 24 turns, affine dimension 11, gauge rank 11, 1 classes, min tests 13, joint 13, extra bit without rims = 0
+Cube: 48 turns, affine dimension 23, gauge rank 23, 1 classes, min tests 25, joint 25, extra bit without rims = 1
+Octahedron: 72 turns, affine dimension 23, gauge rank 23, 1 classes, min tests 49, joint 49
+Square torus: 300 turns, affine dimension 101, gauge rank 99, 4 classes, min tests 199, joint 201
+Honeycomb torus: 300 turns, affine dimension 151, gauge rank 149, 4 classes, min tests 149, joint 151, extra bit without rims = 1
+Triangular torus: 750 turns, affine dimension 151, gauge rank 149, 4 classes, min tests 599, joint 601
+Genus two: 588 turns, affine dimension 297, gauge rank 293, 16 classes, min tests 291, joint 295, extra bit without rims = 1
+Genus two (mixed valences): 1590 turns, affine dimension 297, gauge rank 293, 16 classes, min tests 1293, joint 1297
 Regional rank queries: all records and block budgets through genus 6
 q_spin=0, circle cut: full=False, faithful=True, blank dimension=1
 q_spin=0, strip cut: full=True, faithful=False, blank dimension=2

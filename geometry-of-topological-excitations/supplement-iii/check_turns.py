@@ -132,6 +132,13 @@ def check(name, faces, genus):
         j = owner[b,a]
         short.add(boundary([faces[i],faces[j]]))
     short |= {w[::-1] for w in short}
+    # Keep one positive orientation. Index faces, pairs and full stars
+    # once each. Other sectors retain their centers and starting positions.
+    balanced = [ring(cyc(w)) for w in faces]
+    balanced += [boundary([faces[i],faces[owner[b,a]]])
+                 for (a,b),i in owner.items() if a<b]
+    balanced += [boundary([faces[i] for i in I]) for I in around.values()]
+    long_blocks = []
     tests = set()
     for v, incident in around.items():
         # Consecutive sectors from the cyclic order of faces at v.
@@ -144,11 +151,47 @@ def check(name, faces, genus):
                 path = boundary([faces[i] for i in ids])
                 assert (v in path) == (r < m)
                 tests.add(path)
+                if 3 <= r < m:
+                    long_blocks.append(path)
     assert {q for p in tests for q in turns(p)} == set(corners)
     assert all(bin(h & row(w)).count("1") % 2 == 0
                for h in gauge.values() for w in tests)
     d = dimension(tests)
     assert d-rank == 2*genus
+    # The affine equations have exactly one relation. Check its
+    # complete support and independently verify the predicted nullity.
+    budget = n-len(owner)+1-2*genus
+    rows = balanced+long_blocks
+    assert len(rows)==len(set(rows))==len(tests)==budget+1
+    assert set(rows)==tests and n-d==budget
+    v=0
+    for p in balanced:
+        v ^= row(p)
+    assert v==0 and len(balanced)%2==0
+    assert dimension(rows[1:])==d
+    assert {q for p in rows[1:] for q in turns(p)}==set(corners)
+    # Fundamental cycles of a spanning tree have enough independent
+    # additional answers to leave just the gauge directions.
+    paths={min(nb):[min(nb)]}
+    queue=list(paths)
+    for v in queue:
+        for w in sorted(nb[v]):
+            if w not in paths:
+                queue.append(w)
+                paths[w]=paths[v]+[w]
+    all_rows=[row(p) for p in rows[1:]]
+    for a,b in owner:
+        if a>=b:
+            continue
+        x,y=paths[a],paths[b]
+        j=0
+        while j<min(len(x),len(y)) and x[j]==y[j]:
+            j+=1
+        cycle=x[j-1:]+y[j:][::-1]
+        if len(cycle)>2:
+            assert len(set(cycle))==len(cycle)
+            all_rows.append(row(cycle))
+    assert span(all_rows,n,0)==rank
     extra = ""
     if all(len(x)==3 for x in nb.values()):
         weak = dimension(short)
@@ -158,7 +201,7 @@ def check(name, faces, genus):
         assert dimension(short | {boundary([faces[i] for i in around[min(nb)]])}) == d
         extra = ", extra bit without rims = " + str(weak-d)
     print(f"{name}: {n} turns, affine dimension {d}, gauge rank {rank}, "
-          f"{2**(d-rank)} classes" + extra)
+          f"{2**(d-rank)} classes, min tests {budget}, joint {n-rank}" + extra)
 
 
 def multivalued():
@@ -247,6 +290,8 @@ if __name__ == "__main__":
     check("Octahedron", eight, 0)
     check("Square torus", lattice(triangles=False), 1)
     check("Honeycomb torus", dual(lattice()), 1)
+    check("Triangular torus", lattice(), 1)
     check("Genus two", dual(double_torus()), 2)
+    check("Genus two (mixed valences)", double_torus(), 2)
     query_check()
     collar_checks()
