@@ -8,3 +8,7 @@ Square torus: 300 turns, affine dimension 101, gauge rank 99, 4 classes
 Honeycomb torus: 300 turns, affine dimension 151, gauge rank 149, 4 classes, extra bit without rims = 1
 Genus two: 588 turns, affine dimension 297, gauge rank 293, 16 classes, extra bit without rims = 1
 Regional rank queries: all records and block budgets through genus 6
+q_spin=0, circle cut: full=False, faithful=True, blank dimension=1
+q_spin=0, strip cut: full=True, faithful=False, blank dimension=2
+q_spin=1, circle cut: full=True, faithful=True, blank dimension=1
+q_spin=1, strip cut: full=True, faithful=True, blank dimension=1

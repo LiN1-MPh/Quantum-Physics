@@ -206,6 +206,35 @@ def query_check():
     print("Regional rank queries: all records and block budgets through genus 6")
 
 
+def collar_checks():
+    """Enumerate all arrows on pairs of lines for both cuts.
+
+    Multiplicities count the groupoid arrows between each ordered pair.
+    The comparison sends every arrow to 1 in the chosen line basis.
+    """
+    for bit, shape in product((0,1), ("circle", "strip")):
+        if shape == "circle":
+            pairs = list(product((0,1), repeat=3))
+            sub = [(0,t,t) for t in (0,1)]
+            def degree(x,y,z):
+                return (x,y^z) if bit else (x^y^z,)
+        else:
+            pairs = list(product((0,1), repeat=2+bit))
+            sub = [(x,y,x^y) if bit else (x^y,x^y) for x,y in product((0,1),repeat=2)]
+            def degree(*v):
+                return (sum(v)%2,)
+        arrows = Counter((p,tuple(x^y for x,y in zip(p,d))) for p in pairs for d in sub)
+        assert all(degree(*p) == degree(*q) for p,q in arrows)
+        assert len(set(degree(*p) for p in pairs)) == 2**(1+(shape=="circle")*bit)
+        faithful = all(m == 1 for m in arrows.values())
+        full = all(arrows[p,q] for p in pairs for q in pairs if degree(*p)==degree(*q))
+        assert faithful == (shape == "circle" or bool(bit))
+        assert full == (shape == "strip" or bool(bit))
+        end = arrows[pairs[0],pairs[0]]
+        assert end == (2-bit if shape=="strip" else 1)
+        print(f"q_spin={bit}, {shape} cut: full={full}, faithful={faithful}, blank dimension={end}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that all tests are enabled.")
@@ -220,3 +249,4 @@ if __name__ == "__main__":
     check("Honeycomb torus", dual(lattice()), 1)
     check("Genus two", dual(double_torus()), 2)
     query_check()
+    collar_checks()

@@ -184,3 +184,28 @@ b_s(U)&1&2&3&4\\
 \end{array}$};
 \node[captionlab] at (7.23,-1.15){Each unfilled tube keeps its disks separate.};
 \end{tikzpicture}}
+\newcommand{\cutgeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\titletext in {0/Circle cut,7.23/Strip cut}{
+\begin{scope}[xshift=\x cm]
+\draw[window] (-3.43,-1.69) rectangle (3.43,1.8);
+\node[lab] at (0,1.47) {\titletext};
+\draw[region] (-2.03,0) circle (.78);
+\draw[fill=wash,draw=none] (.41,-1.03) rectangle (2.96,1.08);
+\draw[sea,thick] (.41,-1.03)--(.41,1.08);
+\draw[rulegray] (.41,-1.03)--(2.96,-1.03)--(2.96,1.08)--(.41,1.08);
+\node[labref] at (-2.19,.22) {$D$};
+\node[labref] at (2.68,.78) {$O$};
+\end{scope}}
+\draw[draw=wallcolor,fill=wallwash,even odd rule] (1.59,0) circle(.81) (1.59,0) circle(.48);
+\draw[wallcolor,dashed] (1.59,0) circle(.645);
+\node[labref] at (1.59,0){$E'$};
+\node[labref] at (2.59,-.34){$E$};
+\node[captionlab] at (0,-1.37) {One annular overlap in $O$.};
+\begin{scope}[xshift=7.23cm]
+\draw[fill=wallwash,draw=wallcolor] (-1.71,-.25) rectangle (.88,.25);
+\draw[thinwall,dashed] (-1.48,-.25)--(-1.48,.25) (.64,-.25)--(.64,.25);
+\node[labref] at (-.43,.04){$W$};
+\node[captionlab] at (0,-1.37) {Two overlaps and a connected union.};
+\end{scope}
+\end{tikzpicture}}

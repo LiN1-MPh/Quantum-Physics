@@ -13,7 +13,9 @@ The answer depends on what counts as an operation. In this example the product b
 - **Sections 2 and 3.** Two possible annuli give an intersection of images. Averaging over a blank annulus eliminates the difference between the two transfer groups. For unrestricted spin matrices a four-disk argument eliminates both transfers under the stated vacuum and disk hypotheses.
 - **Sections 4 through 9.** Reversible local moves give the strict inclusion $T_{\mathrm{s}}=0<T_{\mathrm{n}}=\mathbb Z_2$. The examples distinguish exact support, time to implement an operation, bounded-energy tests and stability with a fixed set of controls. An arbitrarily small exchange term can change the transfer rule at unchanged ground vector, gap and parity.
 - **Section 10.** Begin with two states per direction and total relations for turns. Erasure of short circuits forces a spin transport table up to relabeling. A weaker test has a spurious solution on the cube. On an arbitrary finite simple graph erasure of every simple circuit by this rule is possible exactly for planar graphs.
-- **Sections 11 and 12.** Complementary regions determine the point category. Even after forgetting the microscopic labels and amplitudes, the counts of simple objects on marked disconnected regions recover the spin class. Theorem 11.5 gives an optimal query count. This is a result about specified operations. It does not classify gapped phases or derive spin from a spectral gap. The identification of spin structures with quadratic refinements, the Arf invariant and its two orbits are classical.
+- **Section 11.** Complementary regions determine the point category. Even after forgetting the microscopic labels and amplitudes, the counts of simple objects on marked disconnected regions recover the spin class. Theorem 11.5 gives an optimal query count. This is a result about specified operations. It does not classify gapped phases or derive spin from a spectral gap. The identification of spin structures with quadratic refinements, the Arf invariant and its two orbits are classical.
+- **Section 12.** Two collar comparisons recover the same bit. The circle cut can miss an allowed arrow. The strip cut, with connected final region, can retain an extra balancing path. Proposition 12.3 separates the contribution of ordinary topology from the contribution of additional transfers by a short exact sequence.
+- **Section 13.** Stacking the example with the toric code separates intrinsic anyon statistics from transfer of the additional binary charge.
 
 ## Reproduce the checks
 
@@ -30,7 +32,7 @@ The small periodic graph is a multigraph. Its check uses elementary transitions 
 
 [Turn and count checks](check_turns.py) · [Recorded output](turn-verification.txt)
 
-The input to the surface check is an oriented cellulation, with no supplied spin class. The program builds the binary constraints on ordered turns, computes the rank of the sheet changes separately and compares the full and shortened local tests. It checks the identities on the two Kuratowski graphs and tests the count encoding through genus six. The latter is conditional on the regional selection rule proved in the paper.
+The input to the surface check is an oriented cellulation, with no supplied spin class. The program builds the binary constraints on ordered turns, computes the rank of the sheet changes separately and compares the full and shortened local tests. It checks the identities on the two Kuratowski graphs and tests the count encoding through genus six. The count encoding is conditional on the regional selection rule proved in the paper. For each of the two cuts the script enumerates all balancing arrows and tests fullness and faithfulness on the generating lines.
 
 ## Build the paper
 
