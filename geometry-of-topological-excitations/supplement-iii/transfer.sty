@@ -1,0 +1,126 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{transfer}[Geometric processes on surfaces]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[a4paper,top=28mm,bottom=28mm,left=29mm,right=29mm,
+  headheight=23pt,headsep=9mm,footskip=14mm]{geometry}
+\RequirePackage{amsmath,amsthm,mathtools}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage[scale=.93]{sourcesans}
+\RequirePackage[scaled=.89]{inconsolata}
+\RequirePackage{microtype}
+\RequirePackage{graphicx,xcolor,tikz-cd,booktabs,tabularx,array,enumitem}
+\RequirePackage[font=small,labelfont={sf,bf,color=sea},labelsep=period,
+    margin=10pt]{caption}
+\RequirePackage{titlesec,fancyhdr,needspace}
+\definecolor{sea}{HTML}{09645F}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{rust}{HTML}{9A4829}
+\definecolor{rulegray}{HTML}{AEC9C5}
+\RequirePackage[unicode,psdextra,colorlinks,linkcolor=sea,citecolor=sea,
+   urlcolor=sea,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\RequirePackage{bookmark}
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.7pt plus .6pt}
+\linespread{1.055}
+\setlength{\emergencystretch}{1.1em}
+\setlist{itemsep=2.2pt,topsep=4pt,parsep=1pt,leftmargin=1.8em}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\setlist[itemize,1]{label=\textcolor{sea}{\small\textbullet}}
+\setcounter{tocdepth}{1}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\seriesname}{Geometry of Topological Excitations}
+\newcommand{\paper}[4]{%
+  \newcommand{\paperpart}{#1}\newcommand{\shorttitle}{#2}%
+  \hypersetup{pdftitle={#3},pdfauthor={Ningyi Li},
+   pdfsubject={\seriesname\space #1, working note}}%
+  \thispagestyle{plain}%
+  \noindent{\color{sea}\sffamily\bfseries\small
+    \textls[95]{GEOMETRY OF TOPOLOGICAL EXCITATIONS}\quad
+    \textcolor{rust}{#1}\hfill\textmd{Working note}}\par
+  \vspace{-2pt}\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par
+  \vspace{11pt}\begingroup\raggedright\color{ink}%
+  \fontsize{25}{28}\selectfont\bfseries #4\par\endgroup
+  \vspace{6pt}{\noindent\large\textsf{Ningyi Li}\par}\vspace{12pt}%
+}
+\newenvironment{synopsis}{\begingroup\small\setlength{\parskip}{3pt}%
+  \setlength{\parindent}{0pt}\noindent{\sffamily\bfseries\color{sea}Abstract.}\enspace}%
+  {\par\endgroup\vspace{4pt}\noindent{\color{rulegray}\rule{\linewidth}{.65pt}}\par}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{sea}Ningyi Li}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}\seriesname\quad\textbf{\paperpart}}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+   \renewcommand{\headrule}{}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{ink}}
+ {\textcolor{sea}{\thesection}}{.68em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{sea}}
+ {\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}%
+   {\bfseries\color{ink}}{.}{.45em}{}
+\newtheoremstyle{descriptionp}{7pt plus 2pt}{5pt plus 2pt}{}{}%
+   {\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{descriptionp}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\ax}[2]{\par\addvspace{4pt}\noindent
+   {\bfseries\color{sea}\textsf{#1}\quad #2.}\enspace\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{3pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\seriesref}[3]{N.~Li, \emph{#1}, \seriesname\ #2,
+  \href{https://github.com/LiN1-MPh/Quantum-Physics/blob/7635a1032b0b91971cf47c814ced8ad373071999/geometry-of-topological-excitations/#3.pdf}{research preprint}.}
+\newcommand{\figp}[3][.91]{\begin{figure}[htbp]\centering
+  \includegraphics[width=#1\linewidth]{#2.pdf}\caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\Sk}{\mathsf{Sk}}
+\newcommand{\Fin}{\mathsf{Fin}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\TC}{\mathrm{TC}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Kar}{Kar}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\numberwithin{equation}{section}
+\AtBeginEnvironment{thebibliography}{\small\raggedright}
+\endinput

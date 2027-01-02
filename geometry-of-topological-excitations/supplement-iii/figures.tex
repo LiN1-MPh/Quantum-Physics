@@ -1,0 +1,186 @@
+\definecolor{wash}{HTML}{DBF1EE}
+\definecolor{wallcolor}{HTML}{AF4D26}
+\definecolor{wallwash}{HTML}{FAEBDF}
+\definecolor{quiet}{HTML}{50707B}
+\definecolor{deep}{HTML}{1F415A}
+\tikzset{
+  region/.style={fill=wash,draw=sea,line width=.70pt},
+  window/.style={rounded corners=3pt,draw=rulegray,fill=white,line width=.5pt},
+  wall/.style={line width=1.35pt,wallcolor},
+  thinwall/.style={line width=1.1pt,wallcolor},
+  spotlab/.style={circle,fill=deep,inner sep=0pt,minimum size=4pt},
+  upmark/.style={-{Stealth[length=2.0mm,width=1.6mm]},line width=1.14pt,wallcolor},
+  lab/.style={font=\small\sffamily\bfseries,text=ink},
+  captionlab/.style={font=\footnotesize\sffamily,text=quiet},
+  labref/.style={font=\small,text=ink},
+  gridlab/.style={draw=rulegray,line width=.25pt}
+}
+\newcommand{\transfergeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[window] (-3.46,-1.50) rectangle (3.46,1.67);
+\draw[window] (3.83,-1.50) rectangle (10.75,1.67);
+\node[lab] at (0,1.31) {Two disks\quad $\Ts$};
+\node[lab] at (7.29,1.31) {Disk inside a ring\quad $\Tn$};
+\draw[region] (-1.24,-.26) circle (.77);
+\draw[region] (1.24,-.26) circle (.77);
+\node[spotlab] at (-1.24,-.38){};
+\node[spotlab] at (1.24,-.38){};
+\node[labref] at (-1.24,-.04) {$t$};
+\node[labref] at (1.24,-.04) {$-t$};
+\draw[region,even odd rule] (7.29,-.22) circle (1.09) (7.29,-.22) circle (.76);
+\draw[region] (7.29,-.22) circle (.45);
+\node[spotlab] at (7.29,-.34){};
+\node[labref] at (7.29,0) {$t$};
+\node[spotlab] at (8.22,-.22){};
+\draw[quiet,line width=.45pt] (8.33,-.22)--(8.95,-.22);
+\node[labref,anchor=west] at (8.97,-.22) {$-t$};
+\end{tikzpicture}}
+\newcommand{\wallgeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,7.23}{
+\begin{scope}[xshift=\x cm]
+\draw[window] (-3.43,-1.94) rectangle (3.43,2.14);
+\clip[rounded corners=3pt] (-3.42,-1.93) rectangle (3.42,2.13);
+\foreach \jx in {-8,...,8}\draw[gridlab,opacity=.37] (.4*\jx,-1.43) -- (.4*\jx,1.45);
+\foreach \jy in {-3,...,3}\draw[gridlab,opacity=.37] (-3.23,.4*\jy)--(3.23,.4*\jy);
+\end{scope}}
+\node[lab] at (0,1.80) {An exterior pair of walls};
+\node[lab] at (7.23,1.80) {A vacant band in the ring};
+\fill[wallwash,opacity=.67](-2.8,-1.4) rectangle (0,1.4);
+\draw[region] (-1.37,0) circle (.73);
+\draw[region] (1.34,0) circle (.73);
+\node[spotlab] at (-1.37,0){};\node[spotlab] at (1.34,0){};
+\node[labref] at (-1.37,.34) {$i$};\node[labref] at (1.34,.34) {$j$};
+\foreach \x in {-2.8,0}{
+\draw[wall] (\x,-1.41)--(\x,1.42);
+\foreach \y in {-.92,-.22,.5,1.22}\draw[upmark] (\x,\y-.30)--(\x,\y);}
+\node[wallcolor] at (-.58,.95){$S$};
+\node[captionlab] at (0,-1.68){Wall labels can be set outside both disks.};
+\begin{scope}[xshift=7.23cm]
+\draw[region,even odd rule] (-1.29,-1.29) rectangle (1.29,1.29) (-.75,-.75) rectangle (.75,.75);
+\draw[region] (0,0) circle (.42);
+\draw[sea,very thick,dashed] (-1.02,-1.02) rectangle (1.02,1.02);
+\draw[deep,densely dotted,thick] (0,0)--(1.02,0);
+\node[spotlab] at (0,0){};\node[spotlab] at (1.02,0){};
+\node[labref] at (0,.23){$i$};
+\node[labref,anchor=west] at (1.35,0){$j$};
+\node[labref,anchor=west] at (1.64,.94){$C$};
+\draw[sea,line width=.5pt] (1.06,.94)--(1.64,.94);
+\node[captionlab] at (0,-1.68){The interior route is restored on every input.};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\forkgeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,7.24}{
+\begin{scope}[xshift=\x cm]
+\draw[window] (-3.43,-1.89) rectangle (3.43,1.91);
+\draw[region,even odd rule] (0,.15) circle (1.41) (0,.15) circle (1.09);
+\draw[region] (0,.15) circle (.42);
+\node[labref] at (0,.15){$D$};
+\node[labref] at (1.79,.15){$Y$};
+\draw[wall](-2.49,-1.36)--(-2.49,1.66);
+\draw[upmark](-2.49,-.10)--(-2.49,.43);
+\draw[wall](0,-1.36)--(0,-.55);
+\draw[upmark](0,-1.2)--(0,-.89);
+\draw[wall](0,.85)--(0,1.66);
+\draw[upmark](0,1.10)--(0,1.38);
+\end{scope}}
+\foreach \x/\d in {0/1,7.24/-1}{
+\begin{scope}[xshift=\x cm]
+\draw[wall,rounded corners=1.7pt] (0,-.60)--(0,-.44)--(.63*\d,-.44)--(.63*\d,.74)--(0,.74)--(0,.87);
+\draw[upmark](.63*\d,-.13)--(.63*\d,.43);
+\end{scope}}
+\node[captionlab] at (0,-1.63) {First strip contains the disk.};
+\node[captionlab] at (7.24,-1.63) {Second strip avoids the disk.};
+\end{tikzpicture}}
+\newcommand{\tubegeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\k in {0/0,7.23/1}{
+\begin{scope}[xshift=\x cm]
+\draw[window] (-3.43,-2.14) rectangle (3.43,2.25);
+\node[lab] at (0,1.93) {Tube around $\gamma$ \quad $\kappa_s([\gamma])=\k$};
+\fill[wash] (-2.96,-1.47) rectangle (2.96,-.92);
+\fill[wash] (-2.96,.98) rectangle (2.96,1.53);
+\draw[sea,thin] (-2.96,.98)--(2.96,.98) (-2.96,-.92)--(2.96,-.92);
+\draw[rulegray] (-2.96,-1.47) rectangle (2.96,1.53);
+\foreach \dx in {-2.96,2.96}
+   \draw[quiet,-{Stealth[length=2.1mm]}] (\dx,-.31)--(\dx,.37);
+\foreach \dy in {-1.47,1.53}
+   \draw[quiet,-{Stealth[length=2.1mm]}] (-.37,\dy)--(.37,\dy);
+\draw[region] (-.45,.03) circle (.43);
+\node[spotlab] at (-.45,.0){};
+\node[labref] at (-.45,.24){$i$};
+\node[spotlab] at (1.37,1.25){};
+\node[labref,anchor=west] at (1.45,1.25){$j$};
+\end{scope}}
+\draw[deep,densely dotted,thick] (-.45,.0)--(1.37,1.25);
+\node[captionlab] at (0,-1.82){Clear the tube and restore it. Transfer allowed.};
+\begin{scope}[xshift=7.23cm]
+\foreach \y in {-.63,.69}{
+\draw[wall] (-2.96,\y)--(2.96,\y);
+\foreach \v in {-1.9,-.85,.3,1.38,2.48}
+  \draw[upmark](\v-.37,\y)--(\v,\y);}
+\node[captionlab] at (0,-1.82){Two frozen walls prevent transfer.};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\turngeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\titletext in {0/One sector,7.23/The full rim}{
+\begin{scope}[xshift=\x cm]
+\draw[window] (-3.43,-1.84) rectangle (3.43,2.01);
+\node[lab] at (0,1.67) {\titletext};
+\end{scope}}
+\fill[wash] (-1.46,0) rectangle (1.46,1.17);
+\fill[wash] (5.77,-1.17) rectangle (8.69,1.17);
+\foreach \x in {0,7.23}{
+\begin{scope}[xshift=\x cm]
+\draw[quiet,line width=.6pt] (-1.46,-1.17) rectangle (1.46,1.17)
+(-1.46,0)--(1.46,0) (0,-1.17)--(0,1.17);
+\foreach \i in {-1.46,0,1.46}
+\foreach \j in {-1.17,0,1.17}
+\node[spotlab,minimum size=3pt] at (\i,\j){};
+\node[labref] at (-.19,-.22) {$v$};
+\end{scope}}
+\foreach \a/\b/\c/\d in {0/0/1.46/0,1.46/0/1.46/1.17,1.46/1.17/0/1.17,0/1.17/-1.46/1.17,-1.46/1.17/-1.46/0,-1.46/0/0/0}{
+  \draw[thinwall] (\a,\b)--(\c,\d);
+  \draw[upmark] ($(\a,\b)!.36!(\c,\d)$)--($(\a,\b)!.68!(\c,\d)$);}
+\node[labref,anchor=west] at (1.57,0){$x_j$};
+\node[labref,anchor=east] at (-1.57,0){$x_i$};
+\node[labref] at (1.92,.68){$a_j$};
+\node[labref] at (-1.92,.68){$b_i$};
+\begin{scope}[xshift=7.23cm]
+\draw[thinwall] (-1.46,-1.17) rectangle (1.46,1.17);
+\foreach \i in {-.73,.73}{
+  \draw[upmark] (\i-.2,-1.17)--(\i+.2,-1.17);
+  \draw[upmark] (\i+.2,1.17)--(\i-.2,1.17);}
+\foreach \j in {-.58,.58}{
+  \draw[upmark] (1.46,\j-.2)--(1.46,\j+.2);
+  \draw[upmark] (-1.46,\j+.2)--(-1.46,\j-.2);}
+\node[labref] at (1.97,.64){$z_{a_j}$};
+\node[labref] at (-1.97,.64){$z_{b_i}$};
+\end{scope}
+\node[captionlab] at (0,-1.52) {The sector tests the turn $x_i v\to v x_j$.};
+\node[captionlab] at (7.23,-1.52) {The rim gives edge potentials for $D$.};
+\end{tikzpicture}}
+
+\newcommand{\rankgeometry}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[window] (-3.43,-1.52) rectangle (3.43,1.63);
+\draw[window] (3.80,-1.52) rectangle (10.66,1.63);
+\node[lab] at (0,1.26) {Tubes in two handles};
+\foreach \y/\idx in {.55/1,-.44/2}{
+ \draw[draw=quiet,fill=white] (-2.85,\y-.36) rectangle (2.85,\y+.36);
+ \foreach \x in {-2.85,2.85}\draw[quiet,-{Stealth[length=1.6mm]}] (\x,\y-.22)--(\x,\y+.17);
+ \node[labref] at (-2.35,\y){$\gamma_{\idx}$};
+}
+\draw[region] (0,.55) circle(.23);
+\foreach \x in {-.77,.77} \draw[region] (\x,-.44) circle(.23);
+\node[captionlab] at (0,-1.15){All three disks share one connected exterior.};
+\node[lab] at (7.23,1.26) {The count determines both bits};
+\node[font=\small,text=ink] at (7.23,-.01){$\begin{array}{c|rrrr}
+(\kappa_1,\kappa_2)&00&10&01&11\\ \hline
+b_s(U)&1&2&3&4\\
+|\Irr\PP_s(U)|&2&4&8&16
+\end{array}$};
+\node[captionlab] at (7.23,-1.15){Each unfilled tube keeps its disks separate.};
+\end{tikzpicture}}

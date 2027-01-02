@@ -1,0 +1,10 @@
+K3,3 equal directed turns and edges in 3 vs 2 cycles
+K5 equal directed turns and edges in 4 vs 3 cycles
+Triangle: 729 triples of total binary relations, 4 without a closed lift
+Tetrahedron: 24 turns, affine dimension 11, gauge rank 11, 1 classes, extra bit without rims = 0
+Cube: 48 turns, affine dimension 23, gauge rank 23, 1 classes, extra bit without rims = 1
+Octahedron: 72 turns, affine dimension 23, gauge rank 23, 1 classes
+Square torus: 300 turns, affine dimension 101, gauge rank 99, 4 classes
+Honeycomb torus: 300 turns, affine dimension 151, gauge rank 149, 4 classes, extra bit without rims = 1
+Genus two: 588 turns, affine dimension 297, gauge rank 293, 16 classes, extra bit without rims = 1
+Regional rank queries: all records and block budgets through genus 6

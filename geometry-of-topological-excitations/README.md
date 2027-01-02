@@ -1,6 +1,6 @@
 # Geometry of Topological Excitations
 
-**Ningyi Li** · Three research preprints
+**Ningyi Li** · Three research preprints and a supplement
 
 What can a laboratory infer from the geometry of the region in which it operates? These papers start with time composition, disjoint placement and the possibility of repeating an experiment in a larger region. A disk tests the mobility of an excitation. An annulus tests its winding. A disconnected region tests whether a charge can pass between components.
 
@@ -9,6 +9,7 @@ What can a laboratory infer from the geometry of the region in which it operates
 | I | [Local Processes, Braiding, and Planar Excision](01-geometric-axioms.pdf) | [LaTeX](src/01-geometric-axioms.tex) | When do disk experiments generate all planar operations? |
 | II | [Local Responses of Supported Gapped Loops in the Toric Code](02-supported-loops.pdf) | [LaTeX](src/02-supported-loops.tex) | Which local actions can a gapped loop leave behind? |
 | III | [Transparent Charges, Regional Operations, and the Defect of Gluing](03-transparent-charges.pdf) | [LaTeX](src/03-transparent-charges.tex) | How many regional systems share one pointed disk theory? |
+| Supplement to III | [When an Annulus Enables Charge Transfer](supplement-iii/nested-transfer.pdf) | [Source and checks](supplement-iii/) | Can a gapped local model distinguish two disks from a disk surrounded by a ring? |
 
 ## Results and reading guide
 
@@ -36,6 +37,8 @@ $$
 $$
 
 Section 6 also describes the comparison on simple objects. At each total charge it is pullback along the winding map from $(A/K)^h$ to the character group of $(A/T_{\mathrm{s}})^h$. A simple channel can disappear or split. The first two rows of the binary example have identical cut data and different nested transfers. The hypotheses keep the plane and its point at infinity fixed.
+
+**Supplement to III.** A constrained spin model has $T_{\mathrm{s}}=0<T_{\mathrm{n}}=\mathbb Z_2$ with exact support tested after generation of the control algebra. A small exchange perturbation can erase the distinction while preserving the ground vector and gap. On surfaces a local circuit test forces the binary turn rules to represent a spin structure. Counts of simple objects on disconnected regions determine its class. The [supplement has its own two verification scripts](supplement-iii/#reproduce-the-checks).
 
 **A short route through the examples.** Start with the four-by-four winding table in Paper I, Section 8. Next read the crossing estimate in Paper II, Section 3. Then compare the four rows for a symmetric binary charge in Paper III, Section 7. Two choices of allowed experiments in the same toric code give different rows. Counting regional systems therefore differs from counting Hamiltonian phases.
 

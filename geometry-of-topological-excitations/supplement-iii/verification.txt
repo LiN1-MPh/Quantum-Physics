@@ -1,0 +1,17 @@
+4x4 simple dual cycles (both orientations identified): {'contractible': 2912, 'essential': 11792}
+4x4 liftable cycles by spin holonomy: {(0, 0): 11792, (0, 1): 3876, (1, 0): 3876, (1, 1): 4040}
+2x3 vacant-boundary patch: 531441 fillings; no nonempty sink-free filling
+2x2 multitorus: 104976 states, 5442 sectors, 96 guard/pair tests; exact partition match
+4x4 all 65536 control masks: 28977 with nonempty maximal frozen completion
+40x40 geometry: nested yes, separated no, cut ring no; 256 reversible trials, wall costs 2 and final costs 4; signal norm 2
+144-state kinetic block, lambda=0: gap 1 before and after exchange, smallest assisted entry 0.181452
+144-state kinetic block, lambda=1: gap 1 before and after exchange, smallest assisted entry 0.181452
+Cubical sphere: 128 frame choices, all 28 simple cycles obstructed
+6x6 guarded tube 0: 711 simple cycles tested
+6x6 guarded tube 1: 711 simple cycles tested
+Transfer records, meridian and longitude: {(0, 0): [0, 0], (0, 1): [0, 1], (1, 0): [1, 0], (1, 1): [1, 1]}
+genus 1: Arf sign +1 on 3 records, -1 on 1
+genus 2: Arf sign +1 on 10 records, -1 on 6
+genus 3: Arf sign +1 on 36 records, -1 on 28
+genus 4: Arf sign +1 on 136 records, -1 on 120
+All checks passed.
